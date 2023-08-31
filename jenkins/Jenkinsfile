@@ -1,0 +1,14 @@
+pipeline {
+    agent { label 'macos' }
+
+    stages {
+        stage('build') {
+            
+            steps {           
+                sh 'chmod +x ./jenkins/build'
+                sh './jenkins/build'
+                archiveArtifacts artifacts: 'web-build.zip', fingerprint: true
+           }
+        }
+    }
+}
