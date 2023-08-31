@@ -241583,21 +241583,14 @@ var MyGame = (function () {
         Demo.prototype.preload = function () {
             this.load.image('logo', 'assets/phaser3-logo.png');
             this.load.image('libs', 'assets/libs.png');
-            this.load.glsl('bundle', 'assets/plasma-bundle.glsl.js');
-            this.load.glsl('stars', 'assets/starfields.glsl.js');
         };
         Demo.prototype.create = function () {
-            this.add.shader('RGB Shift Field', 0, 0, 800, 600).setOrigin(0);
-            this.add.shader('Plasma', 0, 412, 800, 172).setOrigin(0);
-            this.add.image(400, 300, 'libs');
             var logo = this.add.image(400, 70, 'logo');
-            this.tweens.add({
-                targets: logo,
-                y: 350,
-                duration: 1500,
-                ease: 'Sine.inOut',
-                yoyo: true,
-                repeat: -1
+            logo.setInteractive();
+            this.input.setDraggable(logo);
+            this.input.on('drag', function (pointer, gameObject, dragX, dragY) {
+                gameObject.x = dragX;
+                gameObject.y = dragY;
             });
         };
         return Demo;
