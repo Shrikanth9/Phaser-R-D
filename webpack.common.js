@@ -9,7 +9,7 @@ module.exports = {
     entry: path.resolve(appDirectory, "src/index.js"),
 
     output: {
-        filename: 'js/bundleName.js',
+        filename: 'js/phaserBundle.js',
         clean : true
     },
       optimization: {
