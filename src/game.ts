@@ -6,6 +6,7 @@ export default class Game extends Phaser.Scene {
   private player: Phaser.GameObjects.Sprite;
   private cursors: Phaser.Types.Input.Keyboard.CursorKeys;
   private boxes: Phaser.GameObjects.Sprite[] = [];
+  private layer: Phaser.Tilemaps.TilemapLayer
 
   constructor() {
     super('demo');
@@ -34,13 +35,13 @@ export default class Game extends Phaser.Scene {
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
 
     const tiles = map.addTilesetImage('tiles');
-    const layer = map.createLayer(0, 'tiles', 0, 0);
+    this.layer = map.createLayer(0, 'tiles', 0, 0);
 
-    this.player = layer.createFromTiles(52, 0, { key: 'tiles', frame: 52 }).pop();
+    this.player = this.layer.createFromTiles(52, 0, { key: 'tiles', frame: 52 }).pop();
 
     this.player.setOrigin(0);
 
-    this.boxes = layer.createFromTiles(8, 0, { key: 'tiles', frame: 8 }).map(box => box.setOrigin(0));
+    this.boxes = this.layer.createFromTiles(8, 0, { key: 'tiles', frame: 8 }).map(box => box.setOrigin(0));
 
     this.createPlayerAnims();
   }
@@ -57,68 +58,64 @@ export default class Game extends Phaser.Scene {
 
 
     if (justLeft) {
-      const box = this.getBoxAt(this.player.x - 32, this.player.y);
+
+      const nx = this.player.x - 32;
+      const ny = this.player.y + 32;
 
       const basetween = {
-        x : '-=64',
-          duration : 500
+        x: '-=64',
+        duration: 500
       }
 
-   this.tweenMove(box, basetween, () => {
-    this.player.anims.play('left', true);
-  },)
+      this.tweenMove(nx, ny, basetween, () => {
+        this.player.anims.play('left', true);
+      },)
     }
 
     else if (justRight) {
-      const box = this.getBoxAt(this.player.x + 96, this.player.y);
+
+      const nx = this.player.x + 96;
+      const ny = this.player.y - 32;
+
 
       const basetween = {
-        x : '+=64',
-          duration : 500
+        x: '+=64',
+        duration: 500
       }
 
-      this.tweenMove(box, basetween, () => {
+      this.tweenMove(nx, ny, basetween, () => {
         this.player.anims.play('right', true);
       },)
-     
+
     }
 
     else if (justUp) {
-      const box = this.getBoxAt(this.player.x, this.player.y - 32);
+      const nx = this.player.x + 32;
+      const ny = this.player.y - 32;
 
       const basetween = {
-        y : '-=64',
-          duration : 500
+        y: '-=64',
+        duration: 500
       }
 
-      this.tweenMove(box, basetween, () => {
+      this.tweenMove(nx, ny, basetween, () => {
         this.player.anims.play('up', true);
       },)
     }
 
     else if (justDown) {
-      const box = this.getBoxAt(this.player.x, this.player.y + 96);
+      const nx = this.player.x + 32;
+      const ny = this.player.y + 96;
 
       const basetween = {
-        y : '+=64',
-          duration : 500
+        y: '+=64',
+        duration: 500
       }
 
-      this.tweenMove(box, basetween, () => {
+      this.tweenMove(nx, ny, basetween, () => {
         this.player.anims.play('down', true);
       },)
     }
-
-    // else if (this.player?.anims.currentAnim) {
-    //   const key = this.player.anims.currentAnim.key;
-    //   const box = this.getBoxAt(this.player.x - 32, this.player.y)
-
-    //   if (!key.startsWith('idle-')) {
-
-    //     this.player.anims.play(`idle-${key}`, true);
-    //   }
-
-    // }
   }
 
   private getBoxAt(x: number, y: number) {
@@ -128,28 +125,55 @@ export default class Game extends Phaser.Scene {
     })
   }
 
-  private tweenMove(box : Phaser.GameObjects.Sprite, basetween : any, onstart : () => void) {
+
+  private hasWallAt(x: number, y: number) {
+    if (!this.layer) {
+      return false;
+    }
+
+    const tile = this.layer.getTileAtWorldXY(x, y);
+
+    if (!tile) {
+      return false
+    }
+
+    return tile.index === 100
+  }
+
+  private tweenMove(x: number, y: number, basetween: any, onstart: () => void) {
+
+    if(this.tweens.isTweening(this.player)) {
+      return;
+    }
+
+    const hasWall = this.hasWallAt(x, y);
+
+    if (hasWall) {
+
+      return;
+    }
+
+    const box = this.getBoxAt(x, y);
     if (box) {
 
       this.tweens.add(Object.assign(basetween, {
-        targets : box,
+        targets: box,
 
       }))
 
     }
-    console.log("no box");
     this.tweens.add(Object.assign(basetween, {
       targets: this.player,
-      onStart : onstart,
+      onStart: onstart,
       onComplete: () => {
-          this.stopPlayerMovement();
+        this.stopPlayerMovement();
       },
     }))
-  } 
+  }
 
   private stopPlayerMovement() {
 
-    if(!this.player) {
+    if (!this.player) {
       return;
     }
     const key = this.player.anims.currentAnim.key;
