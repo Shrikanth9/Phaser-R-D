@@ -5,6 +5,7 @@ export default class Game extends Phaser.Scene {
 
   private player: Phaser.GameObjects.Sprite;
   private cursors: Phaser.Types.Input.Keyboard.CursorKeys;
+  private boxes: Phaser.GameObjects.Sprite[] = [];
 
   constructor() {
     super('demo');
@@ -16,7 +17,7 @@ export default class Game extends Phaser.Scene {
       startFrame: 0
     });
 
-    this.cursors = this.input.keyboard.createCursorKeys();
+    this.cursors = this.input.keyboard.createCursorKeys()
   }
 
   create() {
@@ -24,7 +25,7 @@ export default class Game extends Phaser.Scene {
       [100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
       [100, 0, 0, 0, 0, 0, 0, 0, 0, 100,],
       [100, 0, 0, 0, 0, 0, 0, 0, 0, 100,],
-      [100, 0, 0, 51, 8, 0, 0, 0, 0, 100,],
+      [100, 0, 0, 51, 8, 0, 0, 52, 0, 100,],
       [100, 0, 0, 0, 0, 0, 0, 0, 0, 100,],
       [100, 0, 0, 0, 0, 0, 0, 0, 0, 100,],
       [100, 0, 0, 0, 0, 0, 0, 0, 0, 100,],
@@ -35,32 +36,155 @@ export default class Game extends Phaser.Scene {
     const tiles = map.addTilesetImage('tiles');
     const layer = map.createLayer(0, 'tiles', 0, 0);
 
-    this.player = this.add.sprite(400, 300, 'tiles', 54);
+    this.player = layer.createFromTiles(52, 0, { key: 'tiles', frame: 52 }).pop();
 
+    this.player.setOrigin(0);
+
+    this.boxes = layer.createFromTiles(8, 0, { key: 'tiles', frame: 8 }).map(box => box.setOrigin(0));
+
+    this.createPlayerAnims();
+  }
+
+  update() {
+    if (!this.cursors || !this.player) {
+      return
+    }
+
+    const justLeft = Phaser.Input.Keyboard.JustDown(this.cursors.left);
+    const justRight = Phaser.Input.Keyboard.JustDown(this.cursors.right);
+    const justUp = Phaser.Input.Keyboard.JustDown(this.cursors.up);
+    const justDown = Phaser.Input.Keyboard.JustDown(this.cursors.down);
+
+
+    if (justLeft) {
+      const box = this.getBoxAt(this.player.x - 32, this.player.y);
+
+      const basetween = {
+        x : '-=64',
+          duration : 500
+      }
+
+   this.tweenMove(box, basetween, () => {
+    this.player.anims.play('left', true);
+  },)
+    }
+
+    else if (justRight) {
+      const box = this.getBoxAt(this.player.x + 96, this.player.y);
+
+      const basetween = {
+        x : '+=64',
+          duration : 500
+      }
+
+      this.tweenMove(box, basetween, () => {
+        this.player.anims.play('right', true);
+      },)
+     
+    }
+
+    else if (justUp) {
+      const box = this.getBoxAt(this.player.x, this.player.y - 32);
+
+      const basetween = {
+        y : '-=64',
+          duration : 500
+      }
+
+      this.tweenMove(box, basetween, () => {
+        this.player.anims.play('up', true);
+      },)
+    }
+
+    else if (justDown) {
+      const box = this.getBoxAt(this.player.x, this.player.y + 96);
+
+      const basetween = {
+        y : '+=64',
+          duration : 500
+      }
+
+      this.tweenMove(box, basetween, () => {
+        this.player.anims.play('down', true);
+      },)
+    }
+
+    // else if (this.player?.anims.currentAnim) {
+    //   const key = this.player.anims.currentAnim.key;
+    //   const box = this.getBoxAt(this.player.x - 32, this.player.y)
+
+    //   if (!key.startsWith('idle-')) {
+
+    //     this.player.anims.play(`idle-${key}`, true);
+    //   }
+
+    // }
+  }
+
+  private getBoxAt(x: number, y: number) {
+    return this.boxes?.find(box => {
+      const rect = box.getBounds();
+      return rect.contains(x, y);
+    })
+  }
+
+  private tweenMove(box : Phaser.GameObjects.Sprite, basetween : any, onstart : () => void) {
+    if (box) {
+
+      this.tweens.add(Object.assign(basetween, {
+        targets : box,
+
+      }))
+
+    }
+    console.log("no box");
+    this.tweens.add(Object.assign(basetween, {
+      targets: this.player,
+      onStart : onstart,
+      onComplete: () => {
+          this.stopPlayerMovement();
+      },
+    }))
+  } 
+
+  private stopPlayerMovement() {
+
+    if(!this.player) {
+      return;
+    }
+    const key = this.player.anims.currentAnim.key;
+
+    if (!key.startsWith('idle-')) {
+
+      this.player.anims.play(`idle-${key}`, true);
+    }
+  }
+
+  private createPlayerAnims() {
     this.anims.create({
       key: 'idle-left',
-      frames: [{key : 'tiles', frame : 81}],
+      frames: [{ key: 'tiles', frame: 81 }],
       frameRate: 10,
       repeat: -1
     })
 
     this.anims.create({
       key: 'idle-right',
-      frames: [{key : 'tiles', frame : 78}],
+      frames: [{ key: 'tiles', frame: 78 }],
       frameRate: 10,
       repeat: -1
     })
 
     this.anims.create({
       key: 'idle-up',
-      frames: [{key : 'tiles', frame : 55}],
+      frames: [{ key: 'tiles', frame: 55 }],
       frameRate: 10,
       repeat: -1
     })
 
     this.anims.create({
       key: 'idle-down',
-      frames: [{key : 'tiles', frame : 52}],
+      frames: [{ key: 'tiles', frame: 52 }],
       frameRate: 10,
       repeat: -1
     })
@@ -71,7 +195,7 @@ export default class Game extends Phaser.Scene {
       frameRate: 10,
       repeat: -1
     })
-    
+
     this.anims.create({
       key: 'right',
       frames: this.anims.generateFrameNames('tiles', { start: 78, end: 80 }),
@@ -93,38 +217,6 @@ export default class Game extends Phaser.Scene {
       frameRate: 10,
       repeat: -1
     })
-  }
-
-  update() {
-    if (!this.cursors) {
-      return
-    }
-
-    if (this.cursors.left.isDown) {
-        this.player.anims.play('left', true)
-    }
-
-    else if(this.cursors.right.isDown) {
-      this.player.anims.play('right', true);
-    }
-
-    else if(this.cursors.up.isDown) {
-      this.player.anims.play('up', true);
-    }
-
-    else if(this.cursors.down.isDown){
-      this.player.anims.play('down', true);
-    }
-
-    else if(this.player.anims.currentAnim){
-        const key = this.player.anims.currentAnim.key;
-
-        if(!key.startsWith('idle-')) {
-
-          this.player.anims.play(`idle-${key}`, true);
-        }
-
-    }
   }
 }
 
