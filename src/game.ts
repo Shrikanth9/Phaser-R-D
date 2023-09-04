@@ -1,12 +1,16 @@
 import * as Phaser from 'phaser';
 
+import * as Colors from './constants/colors'
 
 export default class Game extends Phaser.Scene {
 
   private player: Phaser.GameObjects.Sprite;
   private cursors: Phaser.Types.Input.Keyboard.CursorKeys;
-  private boxes: Phaser.GameObjects.Sprite[] = [];
+  private blueboxes: Phaser.GameObjects.Sprite[] = [];
   private layer: Phaser.Tilemaps.TilemapLayer
+
+
+  private targetsCoveredByColor: { [key: number]: number } = {}
 
   constructor() {
     super('demo');
@@ -41,7 +45,7 @@ export default class Game extends Phaser.Scene {
 
     this.player.setOrigin(0);
 
-    this.boxes = this.layer.createFromTiles(8, 0, { key: 'tiles', frame: 8 }).map(box => box.setOrigin(0));
+    this.blueboxes = this.layer.createFromTiles(8, 0, { key: 'tiles', frame: 8 }).map(box => box.setOrigin(0));
 
     this.createPlayerAnims();
   }
@@ -75,7 +79,7 @@ export default class Game extends Phaser.Scene {
     else if (justRight) {
 
       const nx = this.player.x + 96;
-      const ny = this.player.y - 32;
+      const ny = this.player.y + 32;
 
 
       const basetween = {
@@ -119,7 +123,7 @@ export default class Game extends Phaser.Scene {
   }
 
   private getBoxAt(x: number, y: number) {
-    return this.boxes?.find(box => {
+    return this.blueboxes?.find(box => {
       const rect = box.getBounds();
       return rect.contains(x, y);
     })
@@ -140,9 +144,31 @@ export default class Game extends Phaser.Scene {
     return tile.index === 100
   }
 
+  private hasTargetAt(x: number, y: number, tileIndex: number) {
+    if (!this.layer) {
+      return false;
+    }
+
+    const tile = this.layer.getTileAtWorldXY(x, y);
+
+    if (!tile) {
+      return false;
+    }
+
+    return tile.index === tileIndex
+  }
+
+  private changeColor(color: number, change: number) {
+    if (!(color in this.targetsCoveredByColor)) {
+      this.targetsCoveredByColor[color] = 0;
+    }
+
+    this.targetsCoveredByColor[color] += change;
+  }
+
   private tweenMove(x: number, y: number, basetween: any, onstart: () => void) {
 
-    if(this.tweens.isTweening(this.player)) {
+    if (this.tweens.isTweening(this.player)) {
       return;
     }
 
@@ -155,10 +181,22 @@ export default class Game extends Phaser.Scene {
 
     const box = this.getBoxAt(x, y);
     if (box) {
+      const coveredTarget = this.hasTargetAt(box.x, box.y, Colors.TARGET_BLUE);
+
+      if(coveredTarget) {
+        this.changeColor(Colors.TARGET_BLUE, -1)
+      }
 
       this.tweens.add(Object.assign(basetween, {
         targets: box,
+        onComplete: () => {
+          const coveredTarget = this.hasTargetAt(box.x, box.y, Colors.TARGET_BLUE);
+          if (coveredTarget) {
+            this.changeColor(Colors.TARGET_BLUE, 1);
+          }
 
+          console.dir(this.targetsCoveredByColor)
+        }
       }))
 
     }
@@ -167,6 +205,8 @@ export default class Game extends Phaser.Scene {
       onStart: onstart,
       onComplete: () => {
         this.stopPlayerMovement();
+
+
       },
     }))
   }
