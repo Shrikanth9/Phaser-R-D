@@ -15,3 +15,19 @@ export const boxToTileColor = (boxColor: number) => {
             return color.TARGET_GRAY
     }
 }
+
+export const tileToBoxColor = (targetColor: number) => {
+
+    switch (targetColor) {
+        case color.TARGET_ORANGE:
+            return color.ORANGE_BOX
+        case color.TARGET_ORANGE:
+            return color.ORANGE_BOX
+        case color.TARGET_ORANGE:
+            return color.ORANGE_BOX
+        case color.TARGET_ORANGE:
+            return color.ORANGE_BOX
+        case color.TARGET_ORANGE:
+            return color.ORANGE_BOX
+    }
+}

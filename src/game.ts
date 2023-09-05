@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 
 import * as Colors from './constants/colors'
 import { direction } from './constants/direction';
-import { boxToTileColor } from './utils/Colorutils';
+import { boxToTileColor, tileToBoxColor } from './utils/Colorutils';
 import { offsetfordirection } from './utils/Tileutils';
 
 export default class Game extends Phaser.Scene {
@@ -31,14 +31,14 @@ export default class Game extends Phaser.Scene {
 
   create() {
     const level = [
-      [100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
-      [100, 0, 0, 0, 0, 0, 0, 0, 0, 100,],
-      [100, 6, 7, 8, 9, 10, 0, 0, 0, 100,],
-      [100, 25, 38, 51, 64, 77, 52, 0, 0, 100,],
-      [100, 0, 0, 0, 0, 0, 0, 0, 0, 100,],
-      [100, 0, 0, 0, 0, 0, 0, 0, 0, 100,],
-      [100, 0, 0, 0, 0, 0, 0, 0, 0, 100,],
-      [100, 100, 100, 100, 100, 100, 100, 100, 100, 100]];
+      [0,    0,    100,  100,  100,  0,    0,    0,    0,   0],
+      [0,    0,    100,  0,    100,  0,    0,    0,    0,   0],
+      [0,    0,    100,  0,    100,  100,  100,  100,  0,   0],
+      [100,  100,  100,  0,    0,    0,    0,    100,  0,   0],
+      [100,  0,    0,    0,    52,   100,  100,  100,  0,   0],
+      [100,  100,  100,  100,  0,    100,  0,    0,    0,   0],
+      [0,    0,    0,    100,  0,    100,  0,    0,    0,   0],
+      [0,    0,    0,    100,  100,  100,  0,    0,    0,   0]];
 
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
 
@@ -121,7 +121,7 @@ export default class Game extends Phaser.Scene {
 
       const color = keys[i];
 
-      const box : Phaser.GameObjects.Sprite = this.boxesByColor[color].find((box : Phaser.GameObjects.Sprite) => {
+      const box: Phaser.GameObjects.Sprite = this.boxesByColor[color].find((box: Phaser.GameObjects.Sprite) => {
         const rect = box.getBounds();
         return rect.contains(x, y);
 
@@ -130,7 +130,7 @@ export default class Game extends Phaser.Scene {
       if (!box) {
         continue
       }
-      return {box, color : parseInt(color)};
+      return { box, color: parseInt(color) };
     }
     return undefined
   }
@@ -185,10 +185,13 @@ export default class Game extends Phaser.Scene {
     boxColors.forEach(color => {
 
       this.boxesByColor[color] = this.layer.createFromTiles(color, 0, { key: 'tiles', frame: color }).map(box => box.setOrigin(0));
+
+      const targetColor = boxToTileColor(color);
+      this.targetsCoveredByColor[targetColor] = 0;
     })
   }
 
-  private tweenMove(dir : direction, basetween: any, onstart: () => void) {
+  private tweenMove(dir: direction, basetween: any, onstart: () => void) {
 
     if (this.tweens.isTweening(this.player)) {
       return;
@@ -214,13 +217,13 @@ export default class Game extends Phaser.Scene {
       const nx = x + nextOffset.x;
       const ny = y + nextOffset.y;
 
-      if(this.hasWallAt(nx, ny)) {
+      if (this.hasWallAt(nx, ny)) {
         return;
       }
 
       const nextBoxData = this.getBoxAt(nx, ny);
 
-      if(nextBoxData) {
+      if (nextBoxData) {
         return;
       }
       const tilecolor = boxToTileColor(boxData.color)
@@ -238,7 +241,7 @@ export default class Game extends Phaser.Scene {
             this.changeColor(tilecolor, 1);
           }
 
-          console.dir(this.targetsCoveredByColor)
+          console.dir(this.allTargetsCovered())
         }
       }))
 
@@ -252,6 +255,33 @@ export default class Game extends Phaser.Scene {
 
       },
     }))
+  }
+
+  private allTargetsCovered() {
+
+
+    const targetcolors = Object.keys(this.targetsCoveredByColor);
+
+    for (let i = 0; i < targetcolors.length; ++i) {
+
+      const targetColor = parseInt(targetcolors[i]);
+      const boxColor = tileToBoxColor(targetColor);
+
+      if (!(boxColor in this.boxesByColor)) {
+          continue
+      }
+
+        const numBoxes = this.boxesByColor[boxColor].length;
+
+        const numCovered = this.targetsCoveredByColor[targetColor];
+
+        if(numCovered < numBoxes) {
+            return false
+        }
+
+        return true;
+
+    }
   }
 
   private stopPlayerMovement() {
