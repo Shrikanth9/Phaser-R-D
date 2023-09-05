@@ -211,7 +211,7 @@ export default class Game extends Phaser.Scene {
 
       const nextOffset = offsetfordirection(dir, 32);
 
-      const nx = x;
+      const nx = x + nextOffset.x;
       const ny = y + nextOffset.y;
 
       if(this.hasWallAt(nx, ny)) {

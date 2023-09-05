@@ -4,22 +4,22 @@ export const offsetfordirection = (dir: direction, steps = 0) => {
     switch (dir) {
         case direction.LEFT:
             return {
-                x: -32,
-                y: 32
+                x: -32 - steps,
+                y: 32 - steps
             }
         case direction.RIGHT:
             return {
-                x: 96,
-                y: 32
+                x: 96 - steps,
+                y: 32 - steps
             }
         case direction.UP:
             return {
-                x: 32,
+                x: 32 - steps,
                 y: -32 - steps
             }
         case direction.DOWN:
             return {
-                x: 32,
+                x: 32 - steps,
                 y: 96 - steps
             }
         default:
