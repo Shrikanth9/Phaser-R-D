@@ -1,9 +1,9 @@
 import * as Phaser from 'phaser';
 
-import * as Colors from './constants/colors'
-import { direction } from './constants/direction';
-import { boxToTileColor, tileToBoxColor } from './utils/Colorutils';
-import { offsetfordirection } from './utils/Tileutils';
+import * as Colors from '../constants/colors'
+import { direction } from '../constants/direction';
+import { boxToTileColor, tileToBoxColor } from '../utils/Colorutils';
+import { offsetfordirection } from '../utils/Tileutils';
 
 export default class Game extends Phaser.Scene {
 
@@ -16,8 +16,15 @@ export default class Game extends Phaser.Scene {
 
   private boxesByColor: { [key: number]: Phaser.GameObjects.Sprite[] } = {};
 
+  private movesCount = 0;
+  private movesCountLabel : Phaser.GameObjects.Text
+
   constructor() {
     super('demo');
+  }
+
+  init() {
+    this.movesCount = 0;
   }
 
   preload() {
@@ -52,6 +59,8 @@ export default class Game extends Phaser.Scene {
     this.extractBoxes(this.layer);
 
     this.createPlayerAnims();
+
+    this.movesCountLabel = this.add.text(540, 10, `Moves : ${this.movesCount}`)
   }
 
   update() {
@@ -164,6 +173,14 @@ export default class Game extends Phaser.Scene {
     return tile.index === tileIndex
   }
 
+  private updateMoveCount(movesCount : number) {
+
+    if(!this.movesCountLabel) {
+      return;
+    }
+    this.movesCountLabel.text = `Moves : ${movesCount}`
+  }
+
   private changeColor(color: number, change: number) {
     if (!(color in this.targetsCoveredByColor)) {
       this.targetsCoveredByColor[color] = 0;
@@ -251,7 +268,9 @@ export default class Game extends Phaser.Scene {
       onStart: onstart,
       onComplete: () => {
         this.stopPlayerMovement();
+        ++this.movesCount;
 
+        this.updateMoveCount(this.movesCount);
 
       },
     }))
