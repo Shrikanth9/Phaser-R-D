@@ -31,14 +31,14 @@ export default class Game extends Phaser.Scene {
 
   create() {
     const level = [
-      [0,    0,    100,  100,  100,  0,    0,    0,    0,   0],
-      [0,    0,    100,  0,    100,  0,    0,    0,    0,   0],
-      [0,    0,    100,  0,    100,  100,  100,  100,  0,   0],
-      [100,  100,  100,  0,    0,    0,    0,    100,  0,   0],
-      [100,  0,    0,    0,    52,   100,  100,  100,  0,   0],
-      [100,  100,  100,  100,  0,    100,  0,    0,    0,   0],
-      [0,    0,    0,    100,  0,    100,  0,    0,    0,   0],
-      [0,    0,    0,    100,  100,  100,  0,    0,    0,   0]];
+      [0, 0, 100, 100, 100, 0, 0, 0, 0, 0],
+      [0, 0, 100, 64, 100, 0, 0, 0, 0, 0],
+      [0, 0, 100, 0, 100, 100, 100, 100, 0, 0],
+      [100, 100, 100, 9, 0, 9, 64, 100, 0, 0],
+      [100, 64, 0, 9, 52, 100, 100, 100, 0, 0],
+      [100, 100, 100, 100, 9, 100, 0, 0, 0, 0],
+      [0, 0, 0, 100, 64, 100, 0, 0, 0, 0],
+      [0, 0, 0, 100, 100, 100, 0, 0, 0, 0]];
 
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
 
@@ -267,19 +267,21 @@ export default class Game extends Phaser.Scene {
       const targetColor = parseInt(targetcolors[i]);
       const boxColor = tileToBoxColor(targetColor);
 
-      if (!(boxColor in this.boxesByColor)) {
-          continue
+      const numBoxes = this.boxesByColor[boxColor].length;
+
+
+      if (numBoxes === 0) {
+        continue
       }
 
-        const numBoxes = this.boxesByColor[boxColor].length;
 
-        const numCovered = this.targetsCoveredByColor[targetColor];
+      const numCovered = this.targetsCoveredByColor[targetColor];
 
-        if(numCovered < numBoxes) {
-            return false
-        }
+      if (numCovered < numBoxes) {
+        return false
+      }
 
-        return true;
+      return true;
 
     }
   }
