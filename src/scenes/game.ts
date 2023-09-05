@@ -5,6 +5,8 @@ import { direction } from '../constants/direction';
 import { boxToTileColor, tileToBoxColor } from '../utils/Colorutils';
 import { offsetfordirection } from '../utils/Tileutils';
 
+import levelfinish from './levelfinish';
+
 export default class Game extends Phaser.Scene {
 
   private player: Phaser.GameObjects.Sprite;
@@ -257,8 +259,6 @@ export default class Game extends Phaser.Scene {
           if (coveredTarget) {
             this.changeColor(tilecolor, 1);
           }
-
-          console.dir(this.allTargetsCovered())
         }
       }))
 
@@ -267,13 +267,22 @@ export default class Game extends Phaser.Scene {
       targets: this.player,
       onStart: onstart,
       onComplete: () => {
-        this.stopPlayerMovement();
-        ++this.movesCount;
-
-        this.updateMoveCount(this.movesCount);
-
+          this.handlePlayerStopped();
       },
     }))
+  }
+
+  private handlePlayerStopped() {
+    this.stopPlayerMovement();
+    ++this.movesCount;
+
+    this.updateMoveCount(this.movesCount);
+
+    const levelfinished = this.allTargetsCovered() 
+     
+     if(levelfinished) {
+      this.scene.start('levelfinish', {moves : this.movesCount})
+     }
   }
 
   private allTargetsCovered() {
@@ -388,7 +397,7 @@ const config = {
       gravity: { y: 200 }
     }
   },
-  scene: [Game]
+  scene: [Game, levelfinish]
 };
 
 const game = new Phaser.Game(config);
