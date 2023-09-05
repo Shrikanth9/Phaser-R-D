@@ -1,8 +1,9 @@
 import * as Phaser from 'phaser';
 
 import * as Colors from './constants/colors'
-
+import { direction } from './constants/direction';
 import { boxToTileColor } from './utils/Colorutils';
+import { offsetfordirection } from './utils/Tileutils';
 
 export default class Game extends Phaser.Scene {
 
@@ -66,60 +67,47 @@ export default class Game extends Phaser.Scene {
 
     if (justLeft) {
 
-      const nx = this.player.x - 32;
-      const ny = this.player.y + 32;
-
       const basetween = {
         x: '-=64',
         duration: 500
       }
 
-      this.tweenMove(nx, ny, basetween, () => {
+      this.tweenMove(direction.LEFT, basetween, () => {
         this.player.anims.play('left', true);
       },)
     }
 
     else if (justRight) {
-
-      const nx = this.player.x + 96;
-      const ny = this.player.y + 32;
-
-
       const basetween = {
         x: '+=64',
         duration: 500
       }
 
-      this.tweenMove(nx, ny, basetween, () => {
+      this.tweenMove(direction.RIGHT, basetween, () => {
         this.player.anims.play('right', true);
       },)
 
     }
 
     else if (justUp) {
-      const nx = this.player.x + 32;
-      const ny = this.player.y - 32;
 
       const basetween = {
         y: '-=64',
         duration: 500
       }
 
-      this.tweenMove(nx, ny, basetween, () => {
+      this.tweenMove(direction.UP, basetween, () => {
         this.player.anims.play('up', true);
       },)
     }
 
     else if (justDown) {
-      const nx = this.player.x + 32;
-      const ny = this.player.y + 96;
-
       const basetween = {
         y: '+=64',
         duration: 500
       }
 
-      this.tweenMove(nx, ny, basetween, () => {
+      this.tweenMove(direction.DOWN, basetween, () => {
         this.player.anims.play('down', true);
       },)
     }
@@ -136,6 +124,7 @@ export default class Game extends Phaser.Scene {
       const box : Phaser.GameObjects.Sprite = this.boxesByColor[color].find((box : Phaser.GameObjects.Sprite) => {
         const rect = box.getBounds();
         return rect.contains(x, y);
+
       })
 
       if (!box) {
@@ -199,11 +188,16 @@ export default class Game extends Phaser.Scene {
     })
   }
 
-  private tweenMove(x: number, y: number, basetween: any, onstart: () => void) {
+  private tweenMove(dir : direction, basetween: any, onstart: () => void) {
 
     if (this.tweens.isTweening(this.player)) {
       return;
     }
+
+    const offset = offsetfordirection(dir);
+
+    const x = this.player.x + offset.x;
+    const y = this.player.y + offset.y;
 
     const hasWall = this.hasWallAt(x, y);
 
@@ -214,6 +208,21 @@ export default class Game extends Phaser.Scene {
 
     const boxData = this.getBoxAt(x, y);
     if (boxData) {
+
+      const nextOffset = offsetfordirection(dir, 32);
+
+      const nx = x;
+      const ny = y + nextOffset.y;
+
+      if(this.hasWallAt(nx, ny)) {
+        return;
+      }
+
+      const nextBoxData = this.getBoxAt(nx, ny);
+
+      if(nextBoxData) {
+        return;
+      }
       const tilecolor = boxToTileColor(boxData.color)
       const coveredTarget = this.hasTargetAt(boxData.box.x, boxData.box.y, tilecolor);
 
