@@ -4,7 +4,10 @@ import levelfinish from "./levelfinish";
 import * as data from "../utils/levelUtils"
 
 
-class preloader extends Phaser.Scene {
+export default class preloader extends Phaser.Scene {
+
+
+  defaultLevelData = {data : 1}
 
     constructor() {
         super("preloader")
@@ -13,8 +16,14 @@ class preloader extends Phaser.Scene {
     preload() {
     }
 
-    create() {
-        this.scene.start('Game', {data : data.level1})
+    create(levelData : object) {
+      if(Object.keys(levelData).length) {
+
+        this.scene.start('Game', levelData);
+      }
+      else {
+        this.scene.start('Game', this.defaultLevelData);
+      }
     }
 }
 

@@ -4,6 +4,8 @@ export default class levelfinish extends Phaser.Scene {
 
     private buttonContainer : Phaser.GameObjects.Container
 
+    private curLevel : number = 1;
+
 
     constructor() {
         super('levelfinish')
@@ -15,12 +17,25 @@ export default class levelfinish extends Phaser.Scene {
     }
 
 
-    create(data : {moves : number} = {moves : 0}) {
+    create(data : {moves : number, curLevel : number} = {moves : 0, curLevel : 1}) {
 
         this.buttonContainer = this.add.container();
 
         var retryBtn = this.add.image(300, 350, "retryBtn").setScale(0.05);
         var nextBtn = this.add.image(400, 350, "nextBtn").setScale(0.35);
+
+
+        retryBtn.setInteractive();
+        nextBtn.setInteractive();
+
+        retryBtn.addListener('pointerdown', () => {
+            this.scene.start('preloader', {data : data.curLevel})
+        })
+
+        nextBtn.addListener('pointerdown', () => {
+            ++data.curLevel
+            this.scene.start('preloader', {data : data.curLevel})
+        })
 
         this.buttonContainer.add([retryBtn, nextBtn])
 
