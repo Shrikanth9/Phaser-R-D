@@ -4,6 +4,9 @@ import * as Colors from '../constants/colors'
 import { direction } from '../constants/direction';
 import { boxToTileColor, tileToBoxColor } from '../utils/Colorutils';
 import { offsetfordirection } from '../utils/Tileutils';
+import { basetweenforDir } from '../utils/Tweenutils';
+
+import * as data from "../utils/levelUtils"
 
 import levelfinish from './levelfinish';
 
@@ -39,15 +42,7 @@ export default class Game extends Phaser.Scene {
   }
 
   create() {
-    const level = [
-      [0, 0, 100, 100, 100, 0, 0, 0, 0, 0],
-      [0, 0, 100, 64, 100, 0, 0, 0, 0, 0],
-      [0, 0, 100, 0, 100, 100, 100, 100, 0, 0],
-      [100, 100, 100, 9, 0, 9, 64, 100, 0, 0],
-      [100, 64, 0, 9, 52, 100, 100, 100, 0, 0],
-      [100, 100, 100, 100, 9, 100, 0, 0, 0, 0],
-      [0, 0, 0, 100, 64, 100, 0, 0, 0, 0],
-      [0, 0, 0, 100, 100, 100, 0, 0, 0, 0]];
+    const level = data.level2
 
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
 
@@ -78,23 +73,14 @@ export default class Game extends Phaser.Scene {
 
     if (justLeft) {
 
-      const basetween = {
-        x: '-=64',
-        duration: 500
-      }
-
-      this.tweenMove(direction.LEFT, basetween, () => {
+      this.tweenMove(direction.LEFT, () => {
         this.player.anims.play('left', true);
       },)
     }
 
     else if (justRight) {
-      const basetween = {
-        x: '+=64',
-        duration: 500
-      }
 
-      this.tweenMove(direction.RIGHT, basetween, () => {
+      this.tweenMove(direction.RIGHT,  () => {
         this.player.anims.play('right', true);
       },)
 
@@ -102,23 +88,14 @@ export default class Game extends Phaser.Scene {
 
     else if (justUp) {
 
-      const basetween = {
-        y: '-=64',
-        duration: 500
-      }
-
-      this.tweenMove(direction.UP, basetween, () => {
+      this.tweenMove(direction.UP,  () => {
         this.player.anims.play('up', true);
       },)
     }
 
     else if (justDown) {
-      const basetween = {
-        y: '+=64',
-        duration: 500
-      }
 
-      this.tweenMove(direction.DOWN, basetween, () => {
+      this.tweenMove(direction.DOWN,  () => {
         this.player.anims.play('down', true);
       },)
     }
@@ -210,13 +187,15 @@ export default class Game extends Phaser.Scene {
     })
   }
 
-  private tweenMove(dir: direction, basetween: any, onstart: () => void) {
+  private tweenMove(dir: direction, onstart: () => void) {
+
+    const basetween = basetweenforDir(dir);
 
     if (this.tweens.isTweening(this.player)) {
       return;
     }
 
-    const offset = offsetfordirection(dir);
+    const offset = offsetfordirection(dir, 0);
 
     const x = this.player.x + offset.x;
     const y = this.player.y + offset.y;

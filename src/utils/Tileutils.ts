@@ -1,6 +1,6 @@
 import { direction } from "../constants/direction";
 
-export const offsetfordirection = (dir: direction, steps = 0) => {
+export const offsetfordirection = (dir: direction, steps : number) => {
     switch (dir) {
         case direction.LEFT:
             return {
