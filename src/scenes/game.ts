@@ -8,8 +8,6 @@ import { basetweenforDir } from '../utils/Tweenutils';
 
 import * as data from "../utils/levelUtils"
 
-import levelfinish from './levelfinish';
-
 export default class Game extends Phaser.Scene {
 
   private player: Phaser.GameObjects.Sprite;
@@ -24,8 +22,8 @@ export default class Game extends Phaser.Scene {
   private movesCount = 0;
   private movesCountLabel : Phaser.GameObjects.Text
 
-  constructor() {
-    super('demo');
+  constructor(curlevel) {
+    super('Game');
   }
 
   init() {
@@ -365,18 +363,3 @@ export default class Game extends Phaser.Scene {
     })
   }
 }
-
-const config = {
-  type: Phaser.AUTO,
-  width: 640,
-  height: 512,
-  physics: {
-    default: 'arcade',
-    arcade: {
-      gravity: { y: 200 }
-    }
-  },
-  scene: [levelfinish]
-};
-
-export const game = new Phaser.Game(config);

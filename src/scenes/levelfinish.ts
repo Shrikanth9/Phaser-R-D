@@ -24,7 +24,8 @@ export default class levelfinish extends Phaser.Scene {
 
         this.buttonContainer.add([retryBtn, nextBtn])
 
-        this.buttonContainer.x -= 50;
+        this.buttonContainer.x -= 30;
+        this.buttonContainer.y += 10;
 
 
 

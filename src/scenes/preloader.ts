@@ -1,0 +1,34 @@
+import * as Phaser from "phaser"
+import Game from "./game"
+import levelfinish from "./levelfinish";
+import * as data from "../utils/levelUtils"
+
+
+class preloader extends Phaser.Scene {
+
+    constructor() {
+        super("preloader")
+    }
+
+    preload() {
+    }
+
+    create() {
+        this.scene.start('Game', {data : data.level1})
+    }
+}
+
+const config = {
+    type: Phaser.AUTO,
+    width: 640,
+    height: 512,
+    physics: {
+      default: 'arcade',
+      arcade: {
+        gravity: { y: 200 }
+      }
+    },
+    scene: [preloader, Game, levelfinish]
+  };
+  
+export const preload = new Phaser.Game(config);
