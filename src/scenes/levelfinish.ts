@@ -2,6 +2,8 @@ import * as Phaser from 'phaser'
 
 export default class levelfinish extends Phaser.Scene {
 
+    private buttonContainer : Phaser.GameObjects.Container
+
 
     constructor() {
         super('levelfinish')
@@ -9,12 +11,21 @@ export default class levelfinish extends Phaser.Scene {
 
     preload() {
         this.load.image("retryBtn", "../assets/retry.png");
+        this.load.image("nextBtn", "../assets/nextbtn.png");
     }
 
 
     create(data : {moves : number} = {moves : 0}) {
 
-        this.add.image(400, 300, "retryBtn");
+        this.buttonContainer = this.add.container();
+
+        var retryBtn = this.add.image(300, 350, "retryBtn").setScale(0.05);
+        var nextBtn = this.add.image(400, 350, "nextBtn").setScale(0.35);
+
+        this.buttonContainer.add([retryBtn, nextBtn])
+
+        this.buttonContainer.x -= 50;
+
 
 
         const width = this.scale.width;

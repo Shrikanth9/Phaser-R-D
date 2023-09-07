@@ -42,7 +42,7 @@ export default class Game extends Phaser.Scene {
   }
 
   create() {
-    const level = data.level2
+    const level = data.level1
 
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
 
@@ -376,7 +376,7 @@ const config = {
       gravity: { y: 200 }
     }
   },
-  scene: [Game, levelfinish]
+  scene: [levelfinish]
 };
 
-const game = new Phaser.Game(config);
+export const game = new Phaser.Game(config);
