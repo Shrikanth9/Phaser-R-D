@@ -14,17 +14,13 @@ export default class preloader extends Phaser.Scene {
     }
 
     preload() {
+      
     }
 
-    create(levelData : object) {
-      if(Object.keys(levelData).length) {
-
-        this.scene.start('Game', levelData);
-      }
-      else {
-        this.scene.start('Game', this.defaultLevelData);
-      }
+    create() {
+      this.scene.start('Game', {data : 1});
     }
+
 }
 
 const config = {

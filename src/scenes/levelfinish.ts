@@ -33,8 +33,9 @@ export default class levelfinish extends Phaser.Scene {
         })
 
         nextBtn.addListener('pointerdown', () => {
-            ++data.curLevel
-            this.scene.start('preloader', {data : data.curLevel})
+            ++data.curLevel;
+            data.curLevel %= 4;
+            this.scene.start('Game', {data : data.curLevel})
         })
 
         this.buttonContainer.add([retryBtn, nextBtn])

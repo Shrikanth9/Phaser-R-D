@@ -5,10 +5,7 @@ import { direction } from '../constants/direction';
 import { boxToTileColor, tileToBoxColor } from '../utils/Colorutils';
 import { offsetfordirection } from '../utils/Tileutils';
 import { basetweenforDir } from '../utils/Tweenutils';
-import preloader from "./preloader"
-
 import * as data from "../utils/levelUtils"
-import { log } from 'console';
 
 export default class Game extends Phaser.Scene {
 
@@ -24,7 +21,7 @@ export default class Game extends Phaser.Scene {
   private movesCount = 0;
   private movesCountLabel : Phaser.GameObjects.Text
 
-  private levelData : any
+  private curLevel : number
 
   constructor() {
     super('Game');
@@ -45,9 +42,9 @@ export default class Game extends Phaser.Scene {
 
   create(leveldata : any) {
 
-    this.levelData = leveldata
-    
-    const level = data[`level${this.levelData.data}`];
+    this.curLevel = leveldata.data;
+
+    var level = data[`level${this.curLevel}`];
 
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
 
@@ -266,7 +263,7 @@ export default class Game extends Phaser.Scene {
     const levelfinished = this.allTargetsCovered() 
      
      if(levelfinished) {
-      this.scene.start('levelfinish', {moves : this.movesCount, curLevel : this.levelData.data})
+      this.scene.start('levelfinish', {moves : this.movesCount, curLevel : this.curLevel})
      }
   }
 
