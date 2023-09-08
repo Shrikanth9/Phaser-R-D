@@ -5,7 +5,7 @@ const fs = require("fs");
 const appDirectory = fs.realpathSync(process.cwd());
 
 module.exports = {
-  entry: path.resolve(appDirectory, "src/game.ts"),
+  entry: path.resolve(appDirectory, "src/scenes/preloader.ts"),
 
   output: {
     filename: "js/phaserBundle.js",
