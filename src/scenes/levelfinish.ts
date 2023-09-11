@@ -11,11 +11,6 @@ export default class levelfinish extends Phaser.Scene {
         super('levelfinish')
     }
 
-    preload() {
-        this.load.image("retryBtn", "../assets/retry.png");
-        this.load.image("nextBtn", "../assets/nextbtn.png");
-    }
-
 
     create(data : {moves : number, curLevel : number} = {moves : 0, curLevel : 1}) {
 
