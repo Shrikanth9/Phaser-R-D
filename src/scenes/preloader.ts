@@ -14,7 +14,7 @@ export default class preloader extends Phaser.Scene {
   }
 
   create() {
-    this.scene.start('Game', { data: 2 });
+    this.scene.start('Game', { data: 1 });
   }
 
 }
