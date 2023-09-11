@@ -32,10 +32,6 @@ export default class Game extends Phaser.Scene {
   }
 
   preload() {
-    this.load.spritesheet('tiles', 'assets/sokoban_tilesheet.png', {
-      frameWidth: 64,
-      startFrame: 0
-    });
 
     this.cursors = this.input.keyboard.createCursorKeys()
   }

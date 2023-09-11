@@ -12,10 +12,16 @@ export default class preloader extends Phaser.Scene {
   preload() {
     this.load.image("retryBtn", "assets/retry.png");
     this.load.image("nextBtn", "assets/nextbtn.png");
+
+    this.load.spritesheet('tiles', 'assets/sokoban_tilesheet.png', {
+      frameWidth: 64,
+      startFrame: 0
+    });
   }
 
   create() {
     this.scene.start('Game', { data: 1 });
+
   }
 
 }
@@ -29,6 +35,10 @@ const config = {
       arcade: {
         gravity: { y: 200 }
       }
+    },
+    scale : {
+      mode : Phaser.Scale.FIT,
+      autoCenter : Phaser.Scale.CENTER_BOTH
     },
     scene: [preloader, Game, levelfinish]
   };
