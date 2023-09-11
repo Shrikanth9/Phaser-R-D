@@ -23,31 +23,33 @@ export default class levelfinish extends Phaser.Scene {
         retryBtn.setInteractive();
         nextBtn.setInteractive();
 
-        retryBtn.addListener('pointerdown', () => {
+
+        retryBtn.on("pointerdown", () => {
             retryBtn.setScale(0.04);
         })
 
-        retryBtn.addListener('pointerup', () => {
+
+        retryBtn.on('pointerup', () => {
             retryBtn.setScale(0.05);
             this.scene.start('preloader', {data : data.curLevel})
         })
 
-        retryBtn.addListener('pointerout', () => {
+        retryBtn.on('pointerout', () => {
             retryBtn.setScale(0.05)
         })
 
-        nextBtn.addListener('pointerdown', () => {
+        nextBtn.on('pointerdown', () => {
             nextBtn.setScale(0.3);
         })
 
-        nextBtn.addListener('pointerup', () => {
+        nextBtn.on('pointerup', () => {
             nextBtn.setScale(0.35);
+            data.curLevel %= 2;
             ++data.curLevel;
-            data.curLevel %= 4;
             this.scene.start('Game', {data : data.curLevel})
         })
 
-        nextBtn.addListener('pointerout', () => {
+        nextBtn.on('pointerout', () => {
             nextBtn.setScale(0.35);
         })
 
