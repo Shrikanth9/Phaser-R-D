@@ -1,25 +1,21 @@
 import * as Phaser from "phaser"
 import Game from "./game"
 import levelfinish from "./levelfinish";
-import * as data from "../utils/levelUtils"
 
 
 export default class preloader extends Phaser.Scene {
 
+  constructor() {
+    super("preloader")
+  }
 
-  defaultLevelData = {data : 1}
+  preload() {
 
-    constructor() {
-        super("preloader")
-    }
+  }
 
-    preload() {
-      
-    }
-
-    create() {
-      this.scene.start('Game', {data : 1});
-    }
+  create() {
+    this.scene.start('Game', { data: 1 });
+  }
 
 }
 
