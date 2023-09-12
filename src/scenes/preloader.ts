@@ -26,7 +26,7 @@ export default class preloader extends Phaser.Scene {
 
 }
 
-const config = {
+export const config = {
     type: Phaser.AUTO,
     width: 640,
     height: 512,
@@ -43,4 +43,4 @@ const config = {
     scene: [preloader, Game, levelfinish]
   };
   
-export const preload = new Phaser.Game(config);
+const game = new Phaser.Game(config);
