@@ -44,7 +44,7 @@ export default class levelfinish extends Phaser.Scene {
 
         nextBtn.on('pointerup', () => {
             nextBtn.setScale(0.35);
-            data.curLevel %= 2;
+            data.curLevel %= 3;
             ++data.curLevel;
             this.scene.start('Game', {data : data.curLevel})
         })
