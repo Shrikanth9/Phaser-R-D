@@ -43,11 +43,7 @@ export default class Game extends Phaser.Scene {
     this.curLevel = leveldata.data;
     
     var level = data[`level${this.curLevel}`];
-
-    console.log(PhaserGame);
-    
-
-    PhaserGame.scale.setGameSize(level[0].length * 64, level.length * 64);
+     PhaserGame.scale.setGameSize(level[0].length * 64, level.length * 64);
 
    
     
