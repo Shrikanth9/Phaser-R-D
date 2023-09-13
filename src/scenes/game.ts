@@ -6,7 +6,7 @@ import { boxToTileColor, tileToBoxColor } from '../utils/Colorutils';
 import { offsetfordirection } from '../utils/Tileutils';
 import { basetweenforDir } from '../utils/Tweenutils';
 import * as data from "../utils/levelUtils"
-import { config } from './preloader';
+import { PhaserGame } from './preloader';
 
 export default class Game extends Phaser.Scene {
 
@@ -40,24 +40,25 @@ export default class Game extends Phaser.Scene {
   create(leveldata: any) {
 
 
-    let { width, height } = this.sys.game.canvas;
-
     this.curLevel = leveldata.data;
-    
     
     var level = data[`level${this.curLevel}`];
 
-    
-    config.height = level.length * 64
-    config.width = level[0].width * 64;
+    console.log(PhaserGame);
     
 
+    PhaserGame.scale.setGameSize(level[0].length * 64, level.length * 64);
+
+   
+    
+
+    
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
 
     const tiles = map.addTilesetImage('tiles');
     this.layer = map.createLayer(0, 'tiles', 0, 0);
 
-    this.player = this.layer.createFromTiles(52, 0, { key: 'tiles', frame: 52 }).pop();
+    this.player = this.layer.createFromTiles(52, 0, {key : 'tiles', frame : 52}).pop();
 
     this.player.setOrigin(0);
 
@@ -175,7 +176,8 @@ export default class Game extends Phaser.Scene {
     }
 
     this.targetsCoveredByColor[color] += change;
-  }
+
+}
 
   private extractBoxes(layer: Phaser.Tilemaps.TilemapLayer) {
 
