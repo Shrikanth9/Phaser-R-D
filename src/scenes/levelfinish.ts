@@ -46,6 +46,7 @@ export default class levelfinish extends Phaser.Scene {
             nextBtn.setScale(0.35);
             data.curLevel %= 6;
             ++data.curLevel;
+            localStorage.curLevel = data.curLevel;
             this.scene.start('Game', {data : data.curLevel})
         })
 
