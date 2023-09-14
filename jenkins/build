@@ -1,6 +1,8 @@
 
 rm -rf web-build.zip
 
+rm -rf dist
+
 npm install 
 
 npm run build
