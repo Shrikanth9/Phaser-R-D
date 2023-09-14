@@ -1,7 +1,10 @@
 
+rm -rf web-build.zip
+
 npm install 
 
 npm run build
+
   
 zip -r web-build.zip dist 
 
