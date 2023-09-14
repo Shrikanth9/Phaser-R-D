@@ -1,14 +1,18 @@
 
 rm -rf web-build.zip
 
-rm -rf dist
+rm -rf jenkins-build
+
+mkdir -p jenkins-build
 
 npm install 
 
 npm run build
 
+cp -r dist jenkins-build
+
   
-zip -r web-build.zip dist 
+zip -r web-build.zip jenkins-build
 
 curl --form "build=@web-build.zip" http://internal.juegostudio.net/htmlUploader/build/upload
    
