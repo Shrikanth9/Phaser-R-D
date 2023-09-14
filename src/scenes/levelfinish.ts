@@ -12,7 +12,7 @@ export default class levelfinish extends Phaser.Scene {
     }
 
 
-    create(data : {moves : number, curLevel : number} = {moves : 0, curLevel : 1}) {
+    create(data : {moves : number, curLevel : number, levelCount : number} = {moves : 0, curLevel : 1, levelCount : 1}) {
 
         this.buttonContainer = this.add.container();
 
@@ -44,7 +44,7 @@ export default class levelfinish extends Phaser.Scene {
 
         nextBtn.on('pointerup', () => {
             nextBtn.setScale(0.35);
-            data.curLevel %= 6;
+            data.curLevel %= data.levelCount;
             ++data.curLevel;
             localStorage.curLevel = data.curLevel;
             this.scene.start('Game', {data : data.curLevel})

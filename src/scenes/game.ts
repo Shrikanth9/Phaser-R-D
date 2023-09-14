@@ -52,7 +52,8 @@ export default class Game extends Phaser.Scene {
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
 
     const tiles = map.addTilesetImage('tiles');
-    this.layer = map.createLayer(0, 'tiles', 0, 0);
+    
+    this.layer = map.createLayer(0, 'tiles');
 
     this.player = this.layer.createFromTiles(52, 0, {key : 'tiles', frame : 52}).pop();
 
@@ -175,6 +176,9 @@ export default class Game extends Phaser.Scene {
 
     this.targetsCoveredByColor[color] += change;
 
+    console.log(this.targetsCoveredByColor);
+    
+
 }
 
   private extractBoxes(layer: Phaser.Tilemaps.TilemapLayer) {
@@ -269,7 +273,7 @@ export default class Game extends Phaser.Scene {
     const levelfinished = this.allTargetsCovered()
 
     if (levelfinished) {
-      this.scene.start('levelfinish', { moves: this.movesCount, curLevel: this.curLevel })
+      this.scene.start('levelfinish', { moves: this.movesCount, curLevel: this.curLevel, levelCount : Object.keys(data).length})
     }
   }
 
