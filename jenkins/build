@@ -4,7 +4,6 @@ npm install
 npm run build
   
 zip -r web-build.zip dist 
-if  $UPLOAD_TO_HTML_UPLOADER 
-then 
-       curl --form "build=@web-build.zip" http://internal.juegostudio.net/htmlUploader/build/upload
-fi   
+
+curl --form "build=@web-build.zip" http://internal.juegostudio.net/htmlUploader/build/upload
+   
