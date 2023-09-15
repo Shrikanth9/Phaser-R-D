@@ -16,5 +16,7 @@ export default class MoveLeftCommand extends BaseMoveCommand
 		this.tweenMove(direction.RIGHT, () => {
 			this.player.anims.play('right', true)
 		})
+
+		this.moveBox(direction.RIGHT, this.pushedBoxData)
 	}
 }

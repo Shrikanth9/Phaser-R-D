@@ -9,6 +9,8 @@ import ILevelState from '../interfaces/levelstate'
 
 export default abstract class BaseMoveCommand {
 
+    protected pushedBoxData?: { box: Phaser.GameObjects.Sprite, color: number }
+
     protected scene: Phaser.Scene;
     protected player: Phaser.GameObjects.Sprite
     protected levelState: ILevelState
@@ -42,6 +44,7 @@ export default abstract class BaseMoveCommand {
         const boxData = this.levelState.getBoxAt(x, y);
         if (boxData) {
 
+            this.pushedBoxData = boxData
             const nextOffset = offsetfordirection(dir, 32);
 
             const nx = x + nextOffset.x;
@@ -93,6 +96,32 @@ export default abstract class BaseMoveCommand {
             this.player.anims.play(`idle-${key}`, true)
         }
     }
+
+    protected moveBox(direction: direction, boxData: { box: Phaser.GameObjects.Sprite, color: number })
+{
+	if (!boxData)
+	{
+		return
+	}
+
+	const baseTween = basetweenforDir(direction)
+
+	const { box, color } = boxData
+
+	this.scene.tweens.add(Object.assign(
+		baseTween, 
+		{
+			targets: box,
+			onComplete: () => {
+				const coveredTarget = this.levelState.hasTargetAt(box.x, box.y, color)
+				if (coveredTarget)
+				{
+					this.levelState.changeColor(color, 1)
+				}
+			}
+		}
+	))
+}
     
 
     abstract execute(): void

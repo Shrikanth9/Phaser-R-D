@@ -16,5 +16,7 @@ export default class MoveDownCommand extends BaseMoveCommand
 		this.tweenMove(direction.UP, () => {
 			this.player.anims.play('up', true)
 		})
+
+		this.moveBox(direction.UP, this.pushedBoxData)
 	}
 }

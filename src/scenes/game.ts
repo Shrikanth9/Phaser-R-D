@@ -8,12 +8,15 @@ import MoveLeftCommand from '../commands/moveleft';
 import MoveRightCommand from '../commands/moveright';
 import MoveUpCommand from '../commands/moveup';
 import MoveDownCommand from '../commands/movedown';
+import BaseMoveCommand from '../commands/basemove';
 
 export default class Game extends Phaser.Scene implements ILevelState {
 
   private player: Phaser.GameObjects.Sprite;
   private cursors: Phaser.Types.Input.Keyboard.CursorKeys;
   private layer: Phaser.Tilemaps.TilemapLayer
+
+  private moves: BaseMoveCommand[] = [];
 
 
   private targetsCoveredByColor: { [key: number]: number } = {}
@@ -46,7 +49,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     var undoBtn = this.add.image(80, 20, "undoBtn").setScale(0.06);
 
     this.retryEvents(retryBtn)
-    this.undoEvents(undoBtn);
+    this.setUndoEvents(undoBtn);
 
     this.curLevel = leveldata.data;
 
@@ -89,7 +92,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
     retryBtn.on('pointerup', () => {
       retryBtn.setScale(0.03);
-      this.scene.start('Game', { data: this.curLevel} )
+      this.scene.start('Game', { data: this.curLevel })
     })
 
     retryBtn.on('pointerout', () => {
@@ -97,21 +100,30 @@ export default class Game extends Phaser.Scene implements ILevelState {
     })
   }
 
-  undoEvents(undoBtn : Phaser.GameObjects.Image) {
-      undoBtn.setInteractive();
+  setUndoEvents(undoBtn: Phaser.GameObjects.Image) {
+    undoBtn.setInteractive();
 
-      undoBtn.on("pointerdown", () => {
-        undoBtn.setScale(0.05);
-      })
+    undoBtn.on("pointerdown", () => {
+      undoBtn.setScale(0.05);
+    })
+
+
+    undoBtn.on('pointerup', () => {
+      undoBtn.setScale(0.06);
+      const command = this.moves.pop()
+      if (command) {
+        command.undo()
+
+        if(!this.moves.length) {
+          undoBtn.removeInteractive();
+        }
+      }
   
-  
-      undoBtn.on('pointerup', () => {
-        undoBtn.setScale(0.06);
-      })
-  
-      undoBtn.on('pointerout', () => {
-        undoBtn.setScale(0.06)
-      })
+  })
+
+    undoBtn.on('pointerout', () => {
+      undoBtn.setScale(0.06)
+    })
   }
 
   update() {
@@ -129,12 +141,14 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
       const command = new MoveLeftCommand(this, this.player, this)
       command.execute()
+      this.moves.push(command);
     }
 
     else if (justRight) {
 
       const command = new MoveRightCommand(this, this.player, this)
       command.execute()
+      this.moves.push(command);
 
     }
 
@@ -142,12 +156,14 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
       const command = new MoveUpCommand(this, this.player, this)
       command.execute()
+      this.moves.push(command);
     }
 
     else if (justDown) {
 
       const command = new MoveDownCommand(this, this.player, this)
       command.execute()
+      this.moves.push(command);
     }
   }
 
