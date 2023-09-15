@@ -28,6 +28,9 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
   private curLevel: number
 
+  private undoBtn : Phaser.GameObjects.Image
+  private retryBtn : Phaser.GameObjects.Image
+
   constructor() {
     super('Game');
   }
@@ -44,12 +47,12 @@ export default class Game extends Phaser.Scene implements ILevelState {
   create(leveldata: any) {
 
 
-    var retryBtn = this.add.image(30, 20, "retryBtn").setScale(0.03);
+    this.retryBtn = this.add.image(30, 20, "retryBtn").setScale(0.03);
 
-    var undoBtn = this.add.image(80, 20, "undoBtn").setScale(0.06);
+    this.undoBtn = this.add.image(80, 20, "undoBtn").setScale(0.06);
 
-    this.retryEvents(retryBtn)
-    this.setUndoEvents(undoBtn);
+    this.retryEvents()
+    this.setUndoEvents();
 
     this.curLevel = leveldata.data;
 
@@ -82,37 +85,38 @@ export default class Game extends Phaser.Scene implements ILevelState {
     this.movesCountLabel.setOrigin(1);
   }
 
-  retryEvents(retryBtn: Phaser.GameObjects.Image) {
-    retryBtn.setInteractive();
+  retryEvents() {
+    this.retryBtn.setInteractive();
 
-    retryBtn.on("pointerdown", () => {
-      retryBtn.setScale(0.027);
+    this.retryBtn.on("pointerdown", () => {
+      this.retryBtn.setScale(0.027);
     })
 
 
-    retryBtn.on('pointerup', () => {
-      retryBtn.setScale(0.03);
+    this.retryBtn.on('pointerup', () => {
+      this.retryBtn.setScale(0.03);
       this.scene.start('Game', { data: this.curLevel })
     })
 
-    retryBtn.on('pointerout', () => {
-      retryBtn.setScale(0.03)
+    this.retryBtn.on('pointerout', () => {
+      this.retryBtn.setScale(0.03)
     })
   }
 
-  setUndoEvents(undoBtn: Phaser.GameObjects.Image) {
-    undoBtn.setInteractive();
+  setUndoEvents() {
+    this.undoBtn.setInteractive();
 
-    undoBtn.on("pointerdown", () => {
+    this.undoBtn.on("pointerdown", () => {
     if(this.moves.length) {
 
-      undoBtn.setScale(0.05);
+      this.undoBtn.setScale(0.05);
     }
     })
 
 
-    undoBtn.on('pointerup', () => {
-      undoBtn.setScale(0.06);
+    this.undoBtn.on('pointerup', () => {
+      this.undoBtn.removeInteractive();
+      this.undoBtn.setScale(0.06);
       const command = this.moves.pop()
       if (command) {
         command.undo()
@@ -120,8 +124,8 @@ export default class Game extends Phaser.Scene implements ILevelState {
   
   })
 
-    undoBtn.on('pointerout', () => {
-      undoBtn.setScale(0.06)
+    this.undoBtn.on('pointerout', () => {
+      this.undoBtn.setScale(0.06)
     })
   }
 
@@ -217,15 +221,17 @@ export default class Game extends Phaser.Scene implements ILevelState {
     return tile.index === tileIndex
   }
 
-  private updateMoveCount(movesCount: number) {
+  updateMoveCount(change : number) {
+
+    this.movesCount += change;
 
     if (!this.movesCountLabel) {
       return;
     }
-    this.movesCountLabel.text = `Moves : ${movesCount}`
+    this.movesCountLabel.text = `Moves : ${this.movesCount}`
   }
 
-  changeColor(color: number, change: number) {
+  changeColorCount(color: number, change: number) {
     if (!(color in this.targetsCoveredByColor)) {
       this.targetsCoveredByColor[color] = 0;
     }
@@ -257,7 +263,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
   }
 
 
-  private allTargetsCovered() {
+  allTargetsCovered() {
 
 
     const targetcolors = Object.keys(this.targetsCoveredByColor);
@@ -277,25 +283,15 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
       const numCovered = this.targetsCoveredByColor[targetColor];
 
-      if (numCovered < numBoxes) {
-        return false
+      if (numCovered >= numBoxes) {
+        this.scene.start("levelfinish", {moves : this.movesCount, curLevel : this.curLevel, levelCount : Object.keys(data).length})
       }
 
-      return true;
+      else  {
+          this.undoBtn.setInteractive();
+      }
 
-    }
-  }
 
-  private stopPlayerMovement() {
-
-    if (!this.player) {
-      return;
-    }
-    const key = this.player.anims.currentAnim.key;
-
-    if (!key.startsWith('idle-')) {
-
-      this.player.anims.play(`idle-${key}`, true);
     }
   }
 

@@ -7,6 +7,8 @@ export default class MoveRightCommand extends BaseMoveCommand {
         this.tweenMove(direction.RIGHT, () => {
             this.player.anims.play('right', true)
         })
+
+        this.levelState.updateMoveCount(1);
     }
 
     undo() {
@@ -16,5 +18,6 @@ export default class MoveRightCommand extends BaseMoveCommand {
         })
 
         this.moveBox(direction.LEFT, this.pushedBoxData)
+        this.levelState.updateMoveCount(-1);
     }
 }

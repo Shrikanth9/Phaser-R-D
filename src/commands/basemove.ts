@@ -63,7 +63,7 @@ export default abstract class BaseMoveCommand {
             const coveredTarget = this.levelState.hasTargetAt(boxData.box.x, boxData.box.y, tilecolor);
 
             if (coveredTarget) {
-                this.levelState.changeColor(tilecolor, -1)
+                this.levelState.changeColorCount(tilecolor, -1)
             }
 
             this.scene.tweens.add(Object.assign(basetween, {
@@ -71,7 +71,7 @@ export default abstract class BaseMoveCommand {
                 onComplete: () => {
                     const coveredTarget = this.levelState.hasTargetAt(boxData.box.x, boxData.box.y, tilecolor);
                     if (coveredTarget) {
-                        this.levelState.changeColor(tilecolor, 1);
+                        this.levelState.changeColorCount(tilecolor, 1);
                     }
                 }
             }))
@@ -82,8 +82,8 @@ export default abstract class BaseMoveCommand {
             onStart: onstart,
             onComplete: () => {
                 this.stopPlayerAnimation();
-            },
-        }))
+                this.levelState.allTargetsCovered()
+        }}))
     }
 
     protected stopPlayerAnimation() {
@@ -116,7 +116,7 @@ export default abstract class BaseMoveCommand {
 				const coveredTarget = this.levelState.hasTargetAt(box.x, box.y, color)
 				if (coveredTarget)
 				{
-					this.levelState.changeColor(color, 1)
+					this.levelState.changeColorCount(color, 1)
 				}
 			}
 		}
