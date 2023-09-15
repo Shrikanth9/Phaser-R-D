@@ -64,9 +64,11 @@ export default class Game extends Phaser.Scene {
     if (!this.anims.exists('idle-left'))
       this.createPlayerAnims();
 
-    let movesCountLabelXpos = (level[0].length * 64) - 100; 
+    let movesCountLabelXpos = (level[0].length * 64) - 10; 
 
-    this.movesCountLabel = this.add.text(movesCountLabelXpos, 10, `Moves : ${this.movesCount}`)
+    this.movesCountLabel = this.add.text(movesCountLabelXpos, 20, `Moves : ${this.movesCount}`)
+
+    this.movesCountLabel.setOrigin(1);
   }
 
   update() {
