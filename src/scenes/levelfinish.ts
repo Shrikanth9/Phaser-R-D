@@ -16,8 +16,8 @@ export default class levelfinish extends Phaser.Scene {
 
         this.buttonContainer = this.add.container();
 
-        var retryBtn = this.add.image(300, 350, "retryBtn").setScale(0.05);
-        var nextBtn = this.add.image(400, 350, "nextBtn").setScale(0.35);
+        var retryBtn = this.add.image(300, 400, "retryBtn").setScale(0.05);
+        var nextBtn = this.add.image(400, 400, "nextBtn").setScale(0.35);
 
 
         retryBtn.setInteractive();
