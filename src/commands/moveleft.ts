@@ -15,11 +15,11 @@ export default class MoveLeftCommand extends BaseMoveCommand
 
 	undo()
 	{
+		this.moveBox(direction.RIGHT, this.pushedBoxData)
 		this.tweenMove(direction.RIGHT, () => {
 			this.player.anims.play('right', true)
 		})
 
-		this.moveBox(direction.RIGHT, this.pushedBoxData)
         this.levelState.updateMoveCount(-1);
 
 	}

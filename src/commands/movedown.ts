@@ -15,12 +15,13 @@ export default class MoveDownCommand extends BaseMoveCommand
 
 	undo()
 	{
+		this.moveBox(direction.UP, this.pushedBoxData)
+
 		this.tweenMove(direction.UP, () => {
 			this.player.anims.play('up', true)
 		})
         this.levelState.updateMoveCount(-1);
 
-		this.moveBox(direction.UP, this.pushedBoxData)
 
 	}
 }

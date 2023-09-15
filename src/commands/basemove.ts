@@ -9,7 +9,7 @@ import ILevelState from '../interfaces/levelstate'
 
 export default abstract class BaseMoveCommand {
 
-    protected pushedBoxData?: { box: Phaser.GameObjects.Sprite, color: number }
+    protected pushedBoxData: { box: Phaser.GameObjects.Sprite, color: number }
 
     protected scene: Phaser.Scene;
     protected player: Phaser.GameObjects.Sprite
@@ -64,6 +64,7 @@ export default abstract class BaseMoveCommand {
 
             if (coveredTarget) {
                 this.levelState.changeColorCount(tilecolor, -1)
+
             }
 
             this.scene.tweens.add(Object.assign(basetween, {
@@ -107,6 +108,13 @@ export default abstract class BaseMoveCommand {
 	const baseTween = basetweenforDir(direction)
 
 	const { box, color } = boxData
+
+            const coveredTarget = this.levelState.hasTargetAt(boxData.box.x, boxData.box.y, color);
+
+            if (coveredTarget) {
+                this.levelState.changeColorCount(color, -1)
+
+            }
 
 	this.scene.tweens.add(Object.assign(
 		baseTween, 

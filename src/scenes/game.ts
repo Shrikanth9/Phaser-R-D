@@ -46,6 +46,8 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
   create(leveldata: any) {
 
+    this.moves = [];
+    
 
     this.retryBtn = this.add.image(30, 20, "retryBtn").setScale(0.03);
 
@@ -141,6 +143,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
 
     if (justLeft) {
+      this.undoBtn.removeInteractive();
 
       const command = new MoveLeftCommand(this, this.player, this)
       command.execute()
@@ -148,6 +151,8 @@ export default class Game extends Phaser.Scene implements ILevelState {
     }
 
     else if (justRight) {
+
+      this.undoBtn.removeInteractive();
 
       const command = new MoveRightCommand(this, this.player, this)
       command.execute()
@@ -157,12 +162,16 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
     else if (justUp) {
 
+      this.undoBtn.removeInteractive();
+
       const command = new MoveUpCommand(this, this.player, this)
       command.execute()
       this.moves.push(command);
     }
 
     else if (justDown) {
+
+      this.undoBtn.removeInteractive();
 
       const command = new MoveDownCommand(this, this.player, this)
       command.execute()
