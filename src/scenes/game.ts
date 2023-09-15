@@ -1,14 +1,15 @@
 import * as Phaser from 'phaser';
-
 import * as Colors from '../constants/colors'
-import { direction } from '../constants/direction';
 import { boxToTileColor, tileToBoxColor } from '../utils/Colorutils';
-import { offsetfordirection } from '../utils/Tileutils';
-import { basetweenforDir } from '../utils/Tweenutils';
 import * as data from "../utils/levelUtils"
 import { PhaserGame } from './preloader';
+import ILevelState from '../interfaces/levelstate';
+import MoveLeftCommand from '../commands/moveleft';
+import MoveRightCommand from '../commands/moveright';
+import MoveUpCommand from '../commands/moveup';
+import MoveDownCommand from '../commands/movedown';
 
-export default class Game extends Phaser.Scene {
+export default class Game extends Phaser.Scene implements ILevelState {
 
   private player: Phaser.GameObjects.Sprite;
   private cursors: Phaser.Types.Input.Keyboard.CursorKeys;
@@ -42,7 +43,10 @@ export default class Game extends Phaser.Scene {
 
     var retryBtn = this.add.image(30, 20, "retryBtn").setScale(0.03);
 
-    this.setEvents(retryBtn)
+    var undoBtn = this.add.image(80, 20, "undoBtn").setScale(0.06);
+
+    this.retryEvents(retryBtn)
+    this.undoEvents(undoBtn);
 
     this.curLevel = leveldata.data;
 
@@ -75,7 +79,7 @@ export default class Game extends Phaser.Scene {
     this.movesCountLabel.setOrigin(1);
   }
 
-  setEvents(retryBtn: Phaser.GameObjects.Image) {
+  retryEvents(retryBtn: Phaser.GameObjects.Image) {
     retryBtn.setInteractive();
 
     retryBtn.on("pointerdown", () => {
@@ -93,6 +97,23 @@ export default class Game extends Phaser.Scene {
     })
   }
 
+  undoEvents(undoBtn : Phaser.GameObjects.Image) {
+      undoBtn.setInteractive();
+
+      undoBtn.on("pointerdown", () => {
+        undoBtn.setScale(0.05);
+      })
+  
+  
+      undoBtn.on('pointerup', () => {
+        undoBtn.setScale(0.06);
+      })
+  
+      undoBtn.on('pointerout', () => {
+        undoBtn.setScale(0.06)
+      })
+  }
+
   update() {
     if (!this.cursors || !this.player) {
       return
@@ -106,35 +127,31 @@ export default class Game extends Phaser.Scene {
 
     if (justLeft) {
 
-      this.tweenMove(direction.LEFT, () => {
-        this.player.anims.play('left', true);
-      },)
+      const command = new MoveLeftCommand(this, this.player, this)
+      command.execute()
     }
 
     else if (justRight) {
 
-      this.tweenMove(direction.RIGHT, () => {
-        this.player.anims.play('right', true);
-      },)
+      const command = new MoveRightCommand(this, this.player, this)
+      command.execute()
 
     }
 
     else if (justUp) {
 
-      this.tweenMove(direction.UP, () => {
-        this.player.anims.play('up', true);
-      },)
+      const command = new MoveUpCommand(this, this.player, this)
+      command.execute()
     }
 
     else if (justDown) {
 
-      this.tweenMove(direction.DOWN, () => {
-        this.player.anims.play('down', true);
-      },)
+      const command = new MoveDownCommand(this, this.player, this)
+      command.execute()
     }
   }
 
-  private getBoxAt(x: number, y: number) {
+  getBoxAt(x: number, y: number) {
 
     const keys = Object.keys(this.boxesByColor);
 
@@ -157,7 +174,7 @@ export default class Game extends Phaser.Scene {
   }
 
 
-  private hasWallAt(x: number, y: number) {
+  hasWallAt(x: number, y: number) {
     if (!this.layer) {
       return false;
     }
@@ -171,7 +188,7 @@ export default class Game extends Phaser.Scene {
     return tile.index === 100
   }
 
-  private hasTargetAt(x: number, y: number, tileIndex: number) {
+  hasTargetAt(x: number, y: number, tileIndex: number) {
     if (!this.layer) {
       return false;
     }
@@ -193,7 +210,7 @@ export default class Game extends Phaser.Scene {
     this.movesCountLabel.text = `Moves : ${movesCount}`
   }
 
-  private changeColor(color: number, change: number) {
+  changeColor(color: number, change: number) {
     if (!(color in this.targetsCoveredByColor)) {
       this.targetsCoveredByColor[color] = 0;
     }
@@ -224,82 +241,6 @@ export default class Game extends Phaser.Scene {
     })
   }
 
-  private tweenMove(dir: direction, onstart: () => void) {
-
-    const basetween = basetweenforDir(dir);
-
-    if (this.tweens.isTweening(this.player)) {
-      return;
-    }
-
-    const offset = offsetfordirection(dir, 0);
-
-    const x = this.player.x + offset.x;
-    const y = this.player.y + offset.y;
-
-    const hasWall = this.hasWallAt(x, y);
-
-    if (hasWall) {
-
-      return;
-    }
-
-    const boxData = this.getBoxAt(x, y);
-    if (boxData) {
-
-      const nextOffset = offsetfordirection(dir, 32);
-
-      const nx = x + nextOffset.x;
-      const ny = y + nextOffset.y;
-
-      if (this.hasWallAt(nx, ny)) {
-        return;
-      }
-
-      const nextBoxData = this.getBoxAt(nx, ny);
-
-      if (nextBoxData) {
-        return;
-      }
-      const tilecolor = boxToTileColor(boxData.color)
-      const coveredTarget = this.hasTargetAt(boxData.box.x, boxData.box.y, tilecolor);
-
-      if (coveredTarget) {
-        this.changeColor(tilecolor, -1)
-      }
-
-      this.tweens.add(Object.assign(basetween, {
-        targets: boxData.box,
-        onComplete: () => {
-          const coveredTarget = this.hasTargetAt(boxData.box.x, boxData.box.y, tilecolor);
-          if (coveredTarget) {
-            this.changeColor(tilecolor, 1);
-          }
-        }
-      }))
-
-    }
-    this.tweens.add(Object.assign(basetween, {
-      targets: this.player,
-      onStart: onstart,
-      onComplete: () => {
-        this.handlePlayerStopped();
-      },
-    }))
-  }
-
-  private handlePlayerStopped() {
-    this.stopPlayerMovement();
-    ++this.movesCount;
-
-    this.updateMoveCount(this.movesCount);
-
-    const levelfinished = this.allTargetsCovered()
-
-    if (levelfinished) {
-      this.scene.start('levelfinish', { moves: this.movesCount, curLevel: this.curLevel, levelCount: Object.keys(data).length })
-    }
-  }
 
   private allTargetsCovered() {
 

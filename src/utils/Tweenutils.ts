@@ -1,11 +1,5 @@
 import { direction} from "../constants/direction";
-
-
-interface IBasetween {
-    x? : number | string, 
-    y? : number | string, 
-    duration : number
-}
+import IBasetween from "../interfaces/tweenbase";
 
 export const basetweenforDir = (dir : number) => {
 

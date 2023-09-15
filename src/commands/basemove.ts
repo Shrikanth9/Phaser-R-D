@@ -1,0 +1,102 @@
+import { offsetfordirection } from '../utils/Tileutils'
+import { basetweenforDir } from '../utils/Tweenutils'
+
+import { direction } from '../constants/direction'
+
+import { boxToTileColor } from '../utils/Colorutils'
+
+import ILevelState from '../interfaces/levelstate'
+
+export default abstract class BaseMoveCommand {
+
+    protected scene: Phaser.Scene;
+    protected player: Phaser.GameObjects.Sprite
+    protected levelState: ILevelState
+
+    constructor(scene: Phaser.Scene, player: Phaser.GameObjects.Sprite, levelstate: ILevelState) {
+        this.scene = scene
+        this.player = player
+        this.levelState = levelstate
+    }
+
+    protected tweenMove(dir: direction, onstart: () => void) {
+
+        const basetween = basetweenforDir(dir);
+
+        if (this.scene.tweens.isTweening(this.player)) {
+            return;
+        }
+
+        const offset = offsetfordirection(dir, 0);
+
+        const x = this.player.x + offset.x;
+        const y = this.player.y + offset.y;
+
+        const hasWall = this.levelState.hasWallAt(x, y);
+
+        if (hasWall) {
+
+            return;
+        }
+
+        const boxData = this.levelState.getBoxAt(x, y);
+        if (boxData) {
+
+            const nextOffset = offsetfordirection(dir, 32);
+
+            const nx = x + nextOffset.x;
+            const ny = y + nextOffset.y;
+
+            if (this.levelState.hasWallAt(nx, ny)) {
+                return;
+            }
+
+            const nextBoxData = this.levelState.getBoxAt(nx, ny);
+
+            if (nextBoxData) {
+                return;
+            }
+            const tilecolor = boxToTileColor(boxData.color)
+            const coveredTarget = this.levelState.hasTargetAt(boxData.box.x, boxData.box.y, tilecolor);
+
+            if (coveredTarget) {
+                this.levelState.changeColor(tilecolor, -1)
+            }
+
+            this.scene.tweens.add(Object.assign(basetween, {
+                targets: boxData.box,
+                onComplete: () => {
+                    const coveredTarget = this.levelState.hasTargetAt(boxData.box.x, boxData.box.y, tilecolor);
+                    if (coveredTarget) {
+                        this.levelState.changeColor(tilecolor, 1);
+                    }
+                }
+            }))
+
+        }
+        this.scene.tweens.add(Object.assign(basetween, {
+            targets: this.player,
+            onStart: onstart,
+            onComplete: () => {
+                this.stopPlayerAnimation();
+            },
+        }))
+    }
+
+    protected stopPlayerAnimation() {
+        if (!this.player) {
+            return
+        }
+
+        const key = this.player.anims.currentAnim.key
+        if (!key.startsWith('idle-')) {
+            this.player.anims.play(`idle-${key}`, true)
+        }
+    }
+    
+
+    abstract execute(): void
+
+    abstract undo(): void
+
+}
