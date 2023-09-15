@@ -40,22 +40,26 @@ export default class Game extends Phaser.Scene {
   create(leveldata: any) {
 
 
+    var retryBtn = this.add.image(30, 20, "retryBtn").setScale(0.03);
+
+    this.setEvents(retryBtn)
+
     this.curLevel = leveldata.data;
-    
+
     var level = data[`level${this.curLevel}`];
-     PhaserGame.scale.setGameSize(level[0].length * 64, level.length * 64);
+    PhaserGame.scale.setGameSize(level[0].length * 64, level.length * 64);
 
-   
-    
 
-    
+
+
+
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
 
     const tiles = map.addTilesetImage('tiles');
-    
+
     this.layer = map.createLayer(0, 'tiles');
 
-    this.player = this.layer.createFromTiles(52, 0, {key : 'tiles', frame : 52}).pop();
+    this.player = this.layer.createFromTiles(52, 0, { key: 'tiles', frame: 52 }).pop();
 
     this.player.setOrigin(0);
 
@@ -64,11 +68,29 @@ export default class Game extends Phaser.Scene {
     if (!this.anims.exists('idle-left'))
       this.createPlayerAnims();
 
-    let movesCountLabelXpos = (level[0].length * 64) - 10; 
+    let movesCountLabelXpos = (level[0].length * 64) - 10;
 
     this.movesCountLabel = this.add.text(movesCountLabelXpos, 20, `Moves : ${this.movesCount}`)
 
     this.movesCountLabel.setOrigin(1);
+  }
+
+  setEvents(retryBtn: Phaser.GameObjects.Image) {
+    retryBtn.setInteractive();
+
+    retryBtn.on("pointerdown", () => {
+      retryBtn.setScale(0.027);
+    })
+
+
+    retryBtn.on('pointerup', () => {
+      retryBtn.setScale(0.03);
+      this.scene.start('Game', { data: this.curLevel} )
+    })
+
+    retryBtn.on('pointerout', () => {
+      retryBtn.setScale(0.03)
+    })
   }
 
   update() {
@@ -179,9 +201,9 @@ export default class Game extends Phaser.Scene {
     this.targetsCoveredByColor[color] += change;
 
     console.log(this.targetsCoveredByColor);
-    
 
-}
+
+  }
 
   private extractBoxes(layer: Phaser.Tilemaps.TilemapLayer) {
 
@@ -275,7 +297,7 @@ export default class Game extends Phaser.Scene {
     const levelfinished = this.allTargetsCovered()
 
     if (levelfinished) {
-      this.scene.start('levelfinish', { moves: this.movesCount, curLevel: this.curLevel, levelCount : Object.keys(data).length})
+      this.scene.start('levelfinish', { moves: this.movesCount, curLevel: this.curLevel, levelCount: Object.keys(data).length })
     }
   }
 
