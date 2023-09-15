@@ -104,7 +104,10 @@ export default class Game extends Phaser.Scene implements ILevelState {
     undoBtn.setInteractive();
 
     undoBtn.on("pointerdown", () => {
+    if(this.moves.length) {
+
       undoBtn.setScale(0.05);
+    }
     })
 
 
@@ -113,10 +116,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
       const command = this.moves.pop()
       if (command) {
         command.undo()
-
-        if(!this.moves.length) {
-          undoBtn.removeInteractive();
-        }
       }
   
   })
