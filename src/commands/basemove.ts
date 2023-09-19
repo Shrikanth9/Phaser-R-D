@@ -109,12 +109,13 @@ export default abstract class BaseMoveCommand {
 
 	const { box, color } = boxData
 
-            const coveredTarget = this.levelState.hasTargetAt(boxData.box.x, boxData.box.y, color);
+    const tileColor = boxToTileColor(boxData.color)
 
-            if (coveredTarget) {
-                this.levelState.changeColorCount(color, -1)
+    const coveredTarget = this.levelState.hasTargetAt(box.x, box.y, tileColor)
 
-            }
+    if(coveredTarget) {
+        this.levelState.changeColorCount(tileColor, -1)    
+    }
 
 	this.scene.tweens.add(Object.assign(
 		baseTween, 
