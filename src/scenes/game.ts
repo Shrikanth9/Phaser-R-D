@@ -31,6 +31,8 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
   private undoBtn: Phaser.GameObjects.Image
   private retryBtn: Phaser.GameObjects.Image
+  private homeBtn: Phaser.GameObjects.Image
+
 
   constructor() {
     super('Game');
@@ -47,6 +49,8 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
   create(leveldata: any) {
 
+    // this.add.image(400, 300, "bg")
+
     this.moves = [];
 
 
@@ -54,8 +58,27 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
     this.undoBtn = this.add.image(80, 20, "undoBtn").setScale(0.06);
 
+    this.homeBtn = this.add.image(130, 20, "homeBtn").setScale(0.07);
+
+    this.homeBtn.setInteractive();
+
+    this.homeBtn.on("pointerdown", () => {
+        this.scene.start("home")
+    })
+
+    this.homeBtn.on('pointerup', () => {
+      this.homeBtn.setScale(0.05);
+      this.scene.start("home");
+      console.log("Pointer up ");
+    })
+
+    this.retryBtn.on('pointerout', () => {
+      this.retryBtn.setScale(0.03)
+    })
+
     this.retryEvents()
-    this.setUndoEvents();
+    this.undoEvents();
+
 
     this.curLevel = leveldata.data;
 
@@ -97,12 +120,15 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
     this.retryBtn.on("pointerdown", () => {
       this.retryBtn.setScale(0.027);
+      console.log("Pointer down ");
+      
     })
 
 
     this.retryBtn.on('pointerup', () => {
       this.retryBtn.setScale(0.03);
       this.scene.start('Game', { data: this.curLevel })
+      console.log("Pointer up ");
     })
 
     this.retryBtn.on('pointerout', () => {
@@ -110,7 +136,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     })
   }
 
-  setUndoEvents() {
+  undoEvents() {
     this.undoBtn.setInteractive();
 
     this.undoBtn.on("pointerdown", () => {

@@ -1,6 +1,8 @@
 import * as Phaser from "phaser"
 import Game from "./game"
 import levelfinish from "./levelfinish";
+import home from "./home";
+import levelScreen from "./levelScreen";
 
 
 export default class preloader extends Phaser.Scene {
@@ -10,9 +12,13 @@ export default class preloader extends Phaser.Scene {
   }
 
   preload() {
+    this.load.image("homeBtn", "assets/homeBtn.png");
     this.load.image("retryBtn", "assets/retry.png");
     this.load.image("nextBtn", "assets/nextbtn.png");
     this.load.image("undoBtn", "assets/undo.png");
+    this.load.image("levelBtn", "assets/levelBtn.png")
+    this.load.image("bg", "assets/homescreen.png")
+    this.load.image("playBtn", "assets/play.png")
 
     this.load.spritesheet('tiles', 'assets/sokoban_tilesheet.png', {
       frameWidth: 64,
@@ -22,10 +28,11 @@ export default class preloader extends Phaser.Scene {
 
   create() {
 
-    if(!localStorage.curLevel) {
-      localStorage.curLevel = 1;
-    }
-    this.scene.start('Game', { data: localStorage.curLevel });
+    // if(!localStorage.curLevel) {
+    //   localStorage.curLevel = 1;
+    // }
+    // this.scene.start('Game', { data: localStorage.curLevel });
+    this.scene.start("home")
 
   }
 
@@ -45,7 +52,7 @@ const config = {
       mode : Phaser.Scale.FIT,
       autoCenter : Phaser.Scale.CENTER_BOTH
     },
-    scene: [preloader, Game, levelfinish]
+    scene: [preloader, home, levelScreen, Game, levelfinish]
   };
 
   
