@@ -25,6 +25,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
   private movesCount = 0;
   private movesCountLabel: Phaser.GameObjects.Text
+  private levelsCountLabel : Phaser.GameObjects.Text
 
   private curLevel: number
 
@@ -81,10 +82,14 @@ export default class Game extends Phaser.Scene implements ILevelState {
       this.createPlayerAnims();
 
     let movesCountLabelXpos = (level[0].length * 64) - 10;
+    let levelsCountLabelXpos = (level[0].length/2 * 64);
 
     this.movesCountLabel = this.add.text(movesCountLabelXpos, 20, `Moves : ${this.movesCount}`)
 
+    this.levelsCountLabel = this.add.text(levelsCountLabelXpos, 20, `Level : ${this.curLevel}`)
+
     this.movesCountLabel.setOrigin(1);
+    this.levelsCountLabel.setOrigin(1);
   }
 
   retryEvents() {
