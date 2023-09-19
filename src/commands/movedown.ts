@@ -8,9 +8,7 @@ export default class MoveDownCommand extends BaseMoveCommand
 	{
 		this.tweenMove(direction.DOWN, () => {
 			this.player.anims.play('down', true)
-		})
-
-		this.levelState.updateMoveCount(1);
+		}, "execute")
 	}
 
 	undo()
@@ -19,9 +17,6 @@ export default class MoveDownCommand extends BaseMoveCommand
 
 		this.tweenMove(direction.UP, () => {
 			this.player.anims.play('up', true)
-		})
-        this.levelState.updateMoveCount(-1);
-
-
+		}, "undo")
 	}
 }

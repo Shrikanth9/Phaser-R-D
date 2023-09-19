@@ -21,7 +21,7 @@ export default abstract class BaseMoveCommand {
         this.levelState = levelstate
     }
 
-    protected tweenMove(dir: direction, onstart: () => void) {
+    protected tweenMove(dir: direction, onstart: () => void, action: string) {
 
         const basetween = basetweenforDir(dir);
 
@@ -84,7 +84,16 @@ export default abstract class BaseMoveCommand {
             onComplete: () => {
                 this.stopPlayerAnimation();
                 this.levelState.allTargetsCovered()
-        }}))
+
+                if (action === "execute") {
+                    this.levelState.updateMoveCount(1);
+                }
+
+                else if(action === "undo") {
+                    this.levelState.updateMoveCount(-1);
+                }
+            }
+        }))
     }
 
     protected stopPlayerAnimation() {
@@ -98,40 +107,37 @@ export default abstract class BaseMoveCommand {
         }
     }
 
-    protected moveBox(direction: direction, boxData: { box: Phaser.GameObjects.Sprite, color: number })
-{
-	if (!boxData)
-	{
-		return
-	}
+    protected moveBox(direction: direction, boxData: { box: Phaser.GameObjects.Sprite, color: number }) {
+        if (!boxData) {
+            return
+        }
 
-	const baseTween = basetweenforDir(direction)
+        const baseTween = basetweenforDir(direction)
 
-	const { box, color } = boxData
+        const { box, color } = boxData
 
-    const tileColor = boxToTileColor(boxData.color)
+        const tileColor = boxToTileColor(boxData.color)
 
-    const coveredTarget = this.levelState.hasTargetAt(box.x, box.y, tileColor)
+        const coveredTarget = this.levelState.hasTargetAt(box.x, box.y, tileColor)
 
-    if(coveredTarget) {
-        this.levelState.changeColorCount(tileColor, -1)    
+        if (coveredTarget) {
+            this.levelState.changeColorCount(tileColor, -1)
+        }
+
+        this.scene.tweens.add(Object.assign(
+            baseTween,
+            {
+                targets: box,
+                onComplete: () => {
+                    const coveredTarget = this.levelState.hasTargetAt(box.x, box.y, color)
+                    if (coveredTarget) {
+                        this.levelState.changeColorCount(color, 1)
+                    }
+                }
+            }
+        ))
     }
 
-	this.scene.tweens.add(Object.assign(
-		baseTween, 
-		{
-			targets: box,
-			onComplete: () => {
-				const coveredTarget = this.levelState.hasTargetAt(box.x, box.y, color)
-				if (coveredTarget)
-				{
-					this.levelState.changeColorCount(color, 1)
-				}
-			}
-		}
-	))
-}
-    
 
     abstract execute(): void
 

@@ -117,8 +117,8 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
 
     this.undoBtn.on('pointerup', () => {
-      this.undoBtn.removeInteractive();
       this.undoBtn.setScale(0.06);
+      console.log("Movescount ", this.movesCount, "Stack ", this.moves.length);
       const command = this.moves.pop()
       if (command) {
         command.undo()
@@ -143,7 +143,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
 
     if (justLeft) {
-      this.undoBtn.removeInteractive();
 
       const command = new MoveLeftCommand(this, this.player, this)
       command.execute()
@@ -152,7 +151,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
     else if (justRight) {
 
-      this.undoBtn.removeInteractive();
 
       const command = new MoveRightCommand(this, this.player, this)
       command.execute()
@@ -162,7 +160,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
     else if (justUp) {
 
-      this.undoBtn.removeInteractive();
 
       const command = new MoveUpCommand(this, this.player, this)
       command.execute()
@@ -170,8 +167,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
     }
 
     else if (justDown) {
-
-      this.undoBtn.removeInteractive();
 
       const command = new MoveDownCommand(this, this.player, this)
       command.execute()
@@ -295,11 +290,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
       if (numCovered >= numBoxes) {
         this.scene.start("levelfinish", {moves : this.movesCount, curLevel : this.curLevel, levelCount : Object.keys(data).length})
       }
-
-      else  {
-          this.undoBtn.setInteractive();
-      }
-
 
     }
   }
