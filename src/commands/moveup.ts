@@ -4,11 +4,15 @@ import BaseMoveCommand from './basemove'
 export default class MoveUpCommand extends BaseMoveCommand
 {
 
-      execute()
+    execute()
 	{
-		this.tweenMove(direction.UP, () => {
+		if(this.tweenMove(direction.UP, () => {
 			this.player.anims.play('up', true)
-		}, "execute")
+		}, "execute")) {
+			return true;
+		}
+
+		return false;
 	}
 
 	undo()

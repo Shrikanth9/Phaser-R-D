@@ -28,8 +28,8 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
   private curLevel: number
 
-  private undoBtn : Phaser.GameObjects.Image
-  private retryBtn : Phaser.GameObjects.Image
+  private undoBtn: Phaser.GameObjects.Image
+  private retryBtn: Phaser.GameObjects.Image
 
   constructor() {
     super('Game');
@@ -47,7 +47,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
   create(leveldata: any) {
 
     this.moves = [];
-    
+
 
     this.retryBtn = this.add.image(30, 20, "retryBtn").setScale(0.03);
 
@@ -109,10 +109,10 @@ export default class Game extends Phaser.Scene implements ILevelState {
     this.undoBtn.setInteractive();
 
     this.undoBtn.on("pointerdown", () => {
-    if(this.moves.length) {
+      if (this.moves.length) {
 
-      this.undoBtn.setScale(0.05);
-    }
+        this.undoBtn.setScale(0.05);
+      }
     })
 
 
@@ -123,8 +123,8 @@ export default class Game extends Phaser.Scene implements ILevelState {
       if (command) {
         command.undo()
       }
-  
-  })
+
+    })
 
     this.undoBtn.on('pointerout', () => {
       this.undoBtn.setScale(0.06)
@@ -145,16 +145,18 @@ export default class Game extends Phaser.Scene implements ILevelState {
     if (justLeft) {
 
       const command = new MoveLeftCommand(this, this.player, this)
-      command.execute()
-      this.moves.push(command);
+      if (command.execute()) {
+        this.moves.push(command);
+      }
     }
 
     else if (justRight) {
 
 
       const command = new MoveRightCommand(this, this.player, this)
-      command.execute()
-      this.moves.push(command);
+      if (command.execute()) {
+        this.moves.push(command);
+      }
 
     }
 
@@ -162,15 +164,17 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
 
       const command = new MoveUpCommand(this, this.player, this)
-      command.execute()
-      this.moves.push(command);
+      if (command.execute()) {
+        this.moves.push(command);
+      }
     }
 
     else if (justDown) {
 
       const command = new MoveDownCommand(this, this.player, this)
-      command.execute()
-      this.moves.push(command);
+      if (command.execute()) {
+        this.moves.push(command);
+      }
     }
   }
 
@@ -225,7 +229,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     return tile.index === tileIndex
   }
 
-  updateMoveCount(change : number) {
+  updateMoveCount(change: number) {
 
     this.movesCount += change;
 
@@ -288,7 +292,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
       const numCovered = this.targetsCoveredByColor[targetColor];
 
       if (numCovered >= numBoxes) {
-        this.scene.start("levelfinish", {moves : this.movesCount, curLevel : this.curLevel, levelCount : Object.keys(data).length})
+        this.scene.start("levelfinish", { moves: this.movesCount, curLevel: this.curLevel, levelCount: Object.keys(data).length })
       }
 
     }

@@ -6,10 +6,14 @@ export default class MoveDownCommand extends BaseMoveCommand
 
       execute()
 	{
-		this.tweenMove(direction.DOWN, () => {
+		if(this.tweenMove(direction.DOWN, () => {
 			this.player.anims.play('down', true)
-		}, "execute")
-	}
+		}, "execute")) {
+			return true;
+		}
+
+		return false;
+ 	}
 
 	undo()
 	{

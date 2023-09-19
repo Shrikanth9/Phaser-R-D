@@ -21,12 +21,12 @@ export default abstract class BaseMoveCommand {
         this.levelState = levelstate
     }
 
-    protected tweenMove(dir: direction, onstart: () => void, action: string) {
+    protected tweenMove(dir: direction, onstart: () => void, action: string) : boolean {
 
         const basetween = basetweenforDir(dir);
 
         if (this.scene.tweens.isTweening(this.player)) {
-            return;
+            return false;
         }
 
         const offset = offsetfordirection(dir, 0);
@@ -38,7 +38,7 @@ export default abstract class BaseMoveCommand {
 
         if (hasWall) {
 
-            return;
+            return false;
         }
 
         const boxData = this.levelState.getBoxAt(x, y);
@@ -51,13 +51,13 @@ export default abstract class BaseMoveCommand {
             const ny = y + nextOffset.y;
 
             if (this.levelState.hasWallAt(nx, ny)) {
-                return;
+                return false;
             }
 
             const nextBoxData = this.levelState.getBoxAt(nx, ny);
 
             if (nextBoxData) {
-                return;
+                return false;
             }
             const tilecolor = boxToTileColor(boxData.color)
             const coveredTarget = this.levelState.hasTargetAt(boxData.box.x, boxData.box.y, tilecolor);
@@ -81,7 +81,7 @@ export default abstract class BaseMoveCommand {
         this.scene.tweens.add(Object.assign(basetween, {
             targets: this.player,
             onStart: onstart,
-            onComplete: () => {
+            onComplete: () : void => {
                 this.stopPlayerAnimation();
                 this.levelState.allTargetsCovered()
 
@@ -94,6 +94,8 @@ export default abstract class BaseMoveCommand {
                 }
             }
         }))
+
+        return true;
     }
 
     protected stopPlayerAnimation() {

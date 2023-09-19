@@ -6,9 +6,13 @@ export default class MoveLeftCommand extends BaseMoveCommand
 
       execute()
 	{
-		this.tweenMove(direction.LEFT, () => {
+		if(this.tweenMove(direction.LEFT, () => {
 			this.player.anims.play('left', true)
-		}, "execute")
+		}, "execute")) {
+			return true
+		}
+
+		return false;
 	}
 
 	undo()
