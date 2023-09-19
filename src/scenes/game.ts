@@ -118,7 +118,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
     this.undoBtn.on('pointerup', () => {
       this.undoBtn.setScale(0.06);
-      console.log("Movescount ", this.movesCount, "Stack ", this.moves.length);
       const command = this.moves.pop()
       if (command) {
         command.undo()

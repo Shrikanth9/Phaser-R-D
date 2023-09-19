@@ -1,10 +1,10 @@
 import { direction} from "../constants/direction";
 import IBasetween from "../interfaces/tweenbase";
 
-export const basetweenforDir = (dir : number) => {
+export const basetweenforDir = (dir : number, action : string) => {
 
     const basetween : IBasetween = {
-        duration : 500
+        duration : action === "execute" ? 500 : 0
     }
     switch(dir) {
         case direction.LEFT : 

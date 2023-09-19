@@ -23,7 +23,7 @@ export default abstract class BaseMoveCommand {
 
     protected tweenMove(dir: direction, onstart: () => void, action: string) : boolean {
 
-        const basetween = basetweenforDir(dir);
+        const basetween = basetweenforDir(dir, action);
 
         if (this.scene.tweens.isTweening(this.player)) {
             return false;
@@ -114,7 +114,8 @@ export default abstract class BaseMoveCommand {
             return
         }
 
-        const baseTween = basetweenforDir(direction)
+        const baseTween = basetweenforDir(direction, "undo")
+        baseTween.duration = 0;
 
         const { box, color } = boxData
 
