@@ -88,7 +88,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
       this.createPlayerAnims();
 
     let movesCountLabelXpos = (level[0].length * 64) - 10;
-    let levelsCountLabelXpos = (level[0].length/2 * 64);
+    let levelsCountLabelXpos = (level[0].length/1.8 * 64);
 
     this.movesCountLabel = this.add.text(movesCountLabelXpos, 20, `Moves : ${this.movesCount}`)
 
