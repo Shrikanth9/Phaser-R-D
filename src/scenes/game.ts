@@ -49,38 +49,28 @@ export default class Game extends Phaser.Scene implements ILevelState {
   }
 
   create(leveldata: any) {
-
-    // this.add.image(400, 300, "bg")
-
     this.moves = [];
 
-
     this.retryBtn = this.add.image(30, 20, "retryBtn").setScale(0.03);
+    setBtnEvents(this, this.retryBtn, 0.027, "Game", { data: this.curLevel })
 
     this.undoBtn = this.add.image(80, 20, "undoBtn").setScale(0.06);
+    this.undoEvents();
 
     this.backBtn = this.add.image(130, 20, "backBtn").setScale(0.18);
-
-    // this.setBtnEvents();
-
-    this.curLevel = leveldata.data;
-
-    setBtnEvents(this, this.retryBtn, 0.027, "Game", {data : this.curLevel})
     setBtnEvents(this, this.backBtn, 0.15, "levelScreen", {})
 
-    this.undoEvents();
+
+    this.curLevel = leveldata.data;
 
     var level = data[`level${this.curLevel}`];
     PhaserGame.scale.setGameSize(level[0].length * 64, level.length * 64);
 
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
-
     map.addTilesetImage('tiles');
 
     this.layer = map.createLayer(0, 'tiles');
-
     this.player = this.layer.createFromTiles(52, 0, { key: 'tiles', frame: 52 }).pop();
-
     this.player.setOrigin(0);
 
     this.extractBoxes(this.layer);
@@ -89,14 +79,13 @@ export default class Game extends Phaser.Scene implements ILevelState {
       this.createPlayerAnims();
 
     let movesCountLabelXpos = (level[0].length * 64) - 10;
-    let levelsCountLabelXpos = (level[0].length / 1.8 * 64);
-
     this.movesCountLabel = this.add.text(movesCountLabelXpos, 20, `Moves : ${this.movesCount}`)
-
-    this.levelsCountLabel = this.add.text(levelsCountLabelXpos, 20, `Level : ${this.curLevel}`)
-
     this.movesCountLabel.setOrigin(1);
+
+    let levelsCountLabelXpos = (level[0].length / 1.8 * 64);
+    this.levelsCountLabel = this.add.text(levelsCountLabelXpos, 20, `Level : ${this.curLevel}`)
     this.levelsCountLabel.setOrigin(1);
+
   }
 
   undoEvents() {
@@ -136,7 +125,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
 
     if (justLeft) {
-
       const command = new MoveLeftCommand(this, this.player, this)
       if (command.execute()) {
         this.moves.push(command);
@@ -144,8 +132,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
     }
 
     else if (justRight) {
-
-
       const command = new MoveRightCommand(this, this.player, this)
       if (command.execute()) {
         this.moves.push(command);
@@ -154,8 +140,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
     }
 
     else if (justUp) {
-
-
       const command = new MoveUpCommand(this, this.player, this)
       if (command.execute()) {
         this.moves.push(command);
@@ -163,7 +147,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
     }
 
     else if (justDown) {
-
       const command = new MoveDownCommand(this, this.player, this)
       if (command.execute()) {
         this.moves.push(command);
@@ -172,17 +155,14 @@ export default class Game extends Phaser.Scene implements ILevelState {
   }
 
   getBoxAt(x: number, y: number) {
-
     const keys = Object.keys(this.boxesByColor);
 
     for (let i = 0; i < keys.length; ++i) {
-
       const color = keys[i];
 
       const box: Phaser.GameObjects.Sprite = this.boxesByColor[color].find((box: Phaser.GameObjects.Sprite) => {
         const rect = box.getBounds();
         return rect.contains(x, y);
-
       })
 
       if (!box) {
@@ -229,6 +209,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     if (!this.movesCountLabel) {
       return;
     }
+
     this.movesCountLabel.text = `Moves : ${this.movesCount}`
   }
 
@@ -238,10 +219,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     }
 
     this.targetsCoveredByColor[color] += change;
-
     console.log(this.targetsCoveredByColor);
-
-
   }
 
   private extractBoxes(layer: Phaser.Tilemaps.TilemapLayer) {
@@ -265,22 +243,16 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
 
   allTargetsCovered() {
-
-
     const targetcolors = Object.keys(this.targetsCoveredByColor);
 
     for (let i = 0; i < targetcolors.length; ++i) {
-
       const targetColor = parseInt(targetcolors[i]);
       const boxColor = tileToBoxColor(targetColor);
 
       const numBoxes = this.boxesByColor[boxColor].length;
-
-
       if (numBoxes === 0) {
         continue
       }
-
 
       const numCovered = this.targetsCoveredByColor[targetColor];
 

@@ -21,9 +21,7 @@ export default class levelfinish extends Phaser.Scene {
         this.buttonContainer = this.add.container();
 
         this.retryBtn = this.add.image(250, 400, "retryBtn").setScale(0.05);
-
-
-        setBtnEvents(this, this.retryBtn, 0.04, "Game", {data : data.curLevel})
+        setBtnEvents(this, this.retryBtn, 0.04, "Game", { data: data.curLevel })
 
         this.nextBtn = this.add.image(450, 400, "nextBtn").setScale(0.35);
 
@@ -47,8 +45,6 @@ export default class levelfinish extends Phaser.Scene {
 
 
         this.homeBtn = this.add.image(350, 400, "homeBtn").setScale(0.12);
-
-
         setBtnEvents(this, this.homeBtn, 0.1, "home", {})
 
         this.buttonContainer.add([this.retryBtn, this.nextBtn, this.homeBtn])
@@ -62,7 +58,6 @@ export default class levelfinish extends Phaser.Scene {
         const height = this.scale.height;
 
         this.add.text(width * 0.5, height * 0.5, 'Level completed', { fontSize: 48 }).setOrigin(0.5)
-
         this.add.text(width * 0.5, height * 0.6, `Moves : ${data.moves}`, { fontSize: 20 }).setOrigin(0.5);
     }
 
