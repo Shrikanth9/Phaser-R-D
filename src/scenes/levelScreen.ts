@@ -1,4 +1,5 @@
 import * as Phaser from "phaser"
+import { PhaserGame } from "./preloader";
 
 
 export default class levelScreen extends Phaser.Scene {
@@ -11,6 +12,8 @@ export default class levelScreen extends Phaser.Scene {
     }
 
     create() {
+    PhaserGame.scale.setGameSize(640, 512);
+
         this.add.image(320, 256, "bg");
 
         for(let i=0; i<8; ++i) {
@@ -18,9 +21,7 @@ export default class levelScreen extends Phaser.Scene {
             var levelBtn = this.add.image(105 + (i % 4) * 120, 120 + (Math.floor(i / 4) * 120), `levelBtn`).setScale(0.5)
             var levelText = this.add.text(90 + (i % 4) * 120, 95 + (Math.floor(i / 4) * 120), `${i + 1}`, {fontSize : "50px", fontStyle : "bold"})
             
-            levelBtn.setInteractive();
-            
-            this.levelBtns.push(levelBtn)
+            this.levelBtns[i] = levelBtn;
             
         }
 
@@ -30,11 +31,10 @@ export default class levelScreen extends Phaser.Scene {
 
     setEvents() {
 
-        for(let i=0; i<8; ++i) {
+        for(let i=0; i<8; ++i) {            
 
-            this.levelBtns[i].off("pointerup");
-            this.levelBtns[i].off("pointerdown");
-            this.levelBtns[i].off("pointerout");
+            this.levelBtns[i].setInteractive();
+
             this.levelBtns[i].on("pointerup", () => {
                 this.levelBtns[i].setScale(0.5);
                 

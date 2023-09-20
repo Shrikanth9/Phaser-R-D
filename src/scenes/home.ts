@@ -1,4 +1,5 @@
 import * as Phaser from "phaser"
+import { PhaserGame } from "./preloader";
 
 
 export default class Home extends Phaser.Scene {
@@ -10,6 +11,7 @@ export default class Home extends Phaser.Scene {
     }
 
     create() {
+        PhaserGame.scale.setGameSize(640, 512);
         this.add.image(320, 256, "bg");
 
         this.playBtn = this.add.image(320, 400, "playBtn").setScale(0.1)
