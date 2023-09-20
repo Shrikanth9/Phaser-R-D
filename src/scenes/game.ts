@@ -9,6 +9,7 @@ import MoveRightCommand from '../commands/moveright';
 import MoveUpCommand from '../commands/moveup';
 import MoveDownCommand from '../commands/movedown';
 import BaseMoveCommand from '../commands/basemove';
+import { setBtnEvents } from '../utils/EventUtils';
 
 export default class Game extends Phaser.Scene implements ILevelState {
 
@@ -60,17 +61,17 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
     this.backBtn = this.add.image(130, 20, "backBtn").setScale(0.18);
 
-    this.setBtnEvents();
-
+    // this.setBtnEvents();
 
     this.curLevel = leveldata.data;
 
+    setBtnEvents(this, this.retryBtn, 0.027, "Game", {data : this.curLevel})
+    setBtnEvents(this, this.backBtn, 0.15, "levelScreen", {})
+
+    this.undoEvents();
+
     var level = data[`level${this.curLevel}`];
     PhaserGame.scale.setGameSize(level[0].length * 64, level.length * 64);
-
-
-
-
 
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
 
@@ -98,36 +99,13 @@ export default class Game extends Phaser.Scene implements ILevelState {
     this.levelsCountLabel.setOrigin(1);
   }
 
-  setBtnEvents() {
-
-
-    // retry btn listeners
-    this.retryBtn.setInteractive();
-
-    this.retryBtn.on("pointerdown", () => {
-      this.retryBtn.setScale(0.027);
-      console.log("Pointer down ");
-
-    })
-
-    this.retryBtn.on('pointerup', () => {
-      this.retryBtn.setScale(0.03);
-      this.scene.start('Game', { data: this.curLevel })
-      console.log("Pointer up ");
-    })
-
-    this.retryBtn.on('pointerout', () => {
-      this.retryBtn.setScale(0.03)
-    })
-
-
+  undoEvents() {
 
     // Undo btn listeners
     this.undoBtn.setInteractive();
 
     this.undoBtn.on("pointerdown", () => {
       if (this.moves.length) {
-
         this.undoBtn.setScale(0.05);
       }
     })
@@ -144,26 +122,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
     this.undoBtn.on('pointerout', () => {
       this.undoBtn.setScale(0.06)
     })
-
-
-    // Back btn listeners
-
-    this.backBtn.setInteractive();
-
-    this.backBtn.on("pointerdown", () => {
-      this.backBtn.setScale(0.15)
-    })
-
-    this.backBtn.on('pointerup', () => {
-      this.backBtn.setScale(0.18);
-      this.scene.start("levelScreen");
-      console.log("Pointer up ");
-    })
-
-    this.backBtn.on('pointerout', () => {
-      this.backBtn.setScale(0.18)
-    })
-
   }
 
   update() {

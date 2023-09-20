@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { setBtnEvents } from '../utils/EventUtils';
 
 export default class levelfinish extends Phaser.Scene {
 
@@ -21,20 +22,8 @@ export default class levelfinish extends Phaser.Scene {
 
         this.retryBtn = this.add.image(250, 400, "retryBtn").setScale(0.05);
 
-        // Retry Button events.
-        this.retryBtn.setInteractive();
-        this.retryBtn.on("pointerdown", () => {
-            this.retryBtn.setScale(0.04);
-        })
 
-        this.retryBtn.on('pointerup', () => {
-            this.retryBtn.setScale(0.05);
-            this.scene.start('Game', { data: data.curLevel })
-        })
-
-        this.retryBtn.on('pointerout', () => {
-            this.retryBtn.setScale(0.05)
-        })
+        setBtnEvents(this, this.retryBtn, 0.04, "Game", {data : data.curLevel})
 
         this.nextBtn = this.add.image(450, 400, "nextBtn").setScale(0.35);
 
@@ -55,22 +44,8 @@ export default class levelfinish extends Phaser.Scene {
 
         this.homeBtn = this.add.image(350, 400, "homeBtn").setScale(0.12);
 
-        // Home btn events.
-        this.homeBtn.setInteractive();
 
-        this.homeBtn.on('pointerdown', () => {
-            this.homeBtn.setScale(0.1);
-        })
-
-        this.homeBtn.on('pointerup', () => {
-            this.homeBtn.setScale(0.12);
-
-            this.scene.start("home")
-        })
-
-        this.homeBtn.on('pointerout', () => {
-            this.homeBtn.setScale(0.12);
-        })
+        setBtnEvents(this, this.homeBtn, 0.1, "home", {})
 
         this.buttonContainer.add([this.retryBtn, this.nextBtn, this.homeBtn])
 

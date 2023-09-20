@@ -1,5 +1,6 @@
 import * as Phaser from "phaser"
 import { PhaserGame } from "./preloader";
+import { setBtnEvents } from "../utils/EventUtils";
 
 
 export default class Home extends Phaser.Scene {
@@ -21,49 +22,9 @@ export default class Home extends Phaser.Scene {
 
         this.playBtn = this.add.image(320, 400, "playBtn").setScale(0.1)
 
-        this.setEvents();
-    }
-
-
-    setEvents() {
-
-        // Play Btn listeners.
-        this.playBtn.setInteractive();
-
-        this.playBtn.on("pointerdown", () => {
-            this.playBtn.setScale(0.09);
-        })
-
-
-        this.playBtn.on('pointerup', () => {
-            this.playBtn.setScale(0.1);
-            this.scene.start("levelScreen")
-            // this.scene.start("Game", {data : localStorage.curLevel})
-        })
-
-        this.playBtn.on('pointerout', () => {
-            this.playBtn.setScale(0.1)
-        })
-
-        // Settings Btn listeners.
-        this.helpBtn.setInteractive();
-
-        this.helpBtn.on("pointerdown", () => {
-            this.helpBtn.setScale(0.18);
-        })
-
-
-        this.helpBtn.on('pointerup', () => {
-            this.helpBtn.setScale(0.2);
-
-
-
-        })
-
-        this.helpBtn.on('pointerout', () => {
-            this.helpBtn.setScale(0.2)
-        })
-
-
+        
+        setBtnEvents(this, this.playBtn, 0.09, "levelScreen", {})
+        setBtnEvents(this, this.helpBtn, 0.18, "home", {})
+        
     }
 }
