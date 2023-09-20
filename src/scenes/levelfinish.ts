@@ -41,6 +41,10 @@ export default class levelfinish extends Phaser.Scene {
             this.scene.start('Game', { data: data.curLevel })
         })
 
+        this.nextBtn.on("pointerout", () => {
+            this.nextBtn.setScale(0.35);
+        })
+
 
         this.homeBtn = this.add.image(350, 400, "homeBtn").setScale(0.12);
 
