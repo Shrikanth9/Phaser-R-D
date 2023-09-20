@@ -29,7 +29,7 @@ export default class levelfinish extends Phaser.Scene {
 
         this.retryBtn.on('pointerup', () => {
             this.retryBtn.setScale(0.05);
-            this.scene.start('preloader', { data: data.curLevel })
+            this.scene.start('Game', { data: data.curLevel })
         })
 
         this.retryBtn.on('pointerout', () => {
