@@ -18,6 +18,8 @@ export default class preloader extends Phaser.Scene {
     this.load.image("nextBtn", "assets/nextbtn.png");
     this.load.image("undoBtn", "assets/undo.png");
     this.load.image("levelBtn", "assets/levelBtn.png")
+    this.load.image("backBtn", "assets/back.png");
+    this.load.image("settingsBtn", "assets/settings.png")
     this.load.image("bg", "assets/homescreen.png")
     this.load.image("playBtn", "assets/play.png")
 

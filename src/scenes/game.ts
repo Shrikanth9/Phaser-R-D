@@ -58,22 +58,22 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
     this.undoBtn = this.add.image(80, 20, "undoBtn").setScale(0.06);
 
-    this.homeBtn = this.add.image(130, 20, "homeBtn").setScale(0.07);
+    this.homeBtn = this.add.image(130, 20, "backBtn").setScale(0.18);
 
     this.homeBtn.setInteractive();
 
     this.homeBtn.on("pointerdown", () => {
-        this.scene.start("home")
+        this.homeBtn.setScale(0.15)
     })
 
     this.homeBtn.on('pointerup', () => {
-      this.homeBtn.setScale(0.05);
-      this.scene.start("home");
+      this.homeBtn.setScale(0.18);
+      this.scene.start("levelScreen");
       console.log("Pointer up ");
     })
 
-    this.retryBtn.on('pointerout', () => {
-      this.retryBtn.setScale(0.03)
+    this.homeBtn.on('pointerout', () => {
+      this.homeBtn.setScale(0.18)
     })
 
     this.retryEvents()
