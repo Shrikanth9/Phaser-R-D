@@ -17,10 +17,6 @@ export default class Home extends Phaser.Scene {
 
         this.playBtn = this.add.image(320, 400, "playBtn").setScale(0.1)
 
-        if(!localStorage.curLevel) {
-            localStorage.curLevel = 1;
-          }
-
         this.playEvents();
     }
 

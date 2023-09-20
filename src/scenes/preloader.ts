@@ -31,9 +31,9 @@ export default class preloader extends Phaser.Scene {
 
   create() {
 
-    // if(!localStorage.curLevel) {
-    //   localStorage.curLevel = 1;
-    // }
+    if(!localStorage.curLevel) {
+      localStorage.curLevel = 1;
+    }
     // this.scene.start('Game', { data: localStorage.curLevel });
     this.scene.start("home")
 

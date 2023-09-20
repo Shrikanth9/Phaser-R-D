@@ -31,7 +31,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
   private undoBtn: Phaser.GameObjects.Image
   private retryBtn: Phaser.GameObjects.Image
-  private homeBtn: Phaser.GameObjects.Image
+  private backBtn: Phaser.GameObjects.Image
 
 
   constructor() {
@@ -58,26 +58,9 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
     this.undoBtn = this.add.image(80, 20, "undoBtn").setScale(0.06);
 
-    this.homeBtn = this.add.image(130, 20, "backBtn").setScale(0.18);
+    this.backBtn = this.add.image(130, 20, "backBtn").setScale(0.18);
 
-    this.homeBtn.setInteractive();
-
-    this.homeBtn.on("pointerdown", () => {
-        this.homeBtn.setScale(0.15)
-    })
-
-    this.homeBtn.on('pointerup', () => {
-      this.homeBtn.setScale(0.18);
-      this.scene.start("levelScreen");
-      console.log("Pointer up ");
-    })
-
-    this.homeBtn.on('pointerout', () => {
-      this.homeBtn.setScale(0.18)
-    })
-
-    this.retryEvents()
-    this.undoEvents();
+    this.setBtnEvents();
 
 
     this.curLevel = leveldata.data;
@@ -115,7 +98,10 @@ export default class Game extends Phaser.Scene implements ILevelState {
     this.levelsCountLabel.setOrigin(1);
   }
 
-  retryEvents() {
+  setBtnEvents() {
+
+
+    // retry btn listeners
     this.retryBtn.setInteractive();
 
     this.retryBtn.on("pointerdown", () => {
@@ -123,7 +109,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
       console.log("Pointer down ");
       
     })
-
 
     this.retryBtn.on('pointerup', () => {
       this.retryBtn.setScale(0.03);
@@ -134,9 +119,10 @@ export default class Game extends Phaser.Scene implements ILevelState {
     this.retryBtn.on('pointerout', () => {
       this.retryBtn.setScale(0.03)
     })
-  }
 
-  undoEvents() {
+
+
+    // Undo btn listeners
     this.undoBtn.setInteractive();
 
     this.undoBtn.on("pointerdown", () => {
@@ -145,7 +131,6 @@ export default class Game extends Phaser.Scene implements ILevelState {
         this.undoBtn.setScale(0.05);
       }
     })
-
 
     this.undoBtn.on('pointerup', () => {
       this.undoBtn.setScale(0.06);
@@ -159,6 +144,26 @@ export default class Game extends Phaser.Scene implements ILevelState {
     this.undoBtn.on('pointerout', () => {
       this.undoBtn.setScale(0.06)
     })
+
+
+    // Back btn listeners
+
+    this.backBtn.setInteractive();
+
+    this.backBtn.on("pointerdown", () => {
+        this.backBtn.setScale(0.15)
+    })
+
+    this.backBtn.on('pointerup', () => {
+      this.backBtn.setScale(0.18);
+      this.scene.start("levelScreen");
+      console.log("Pointer up ");
+    })
+
+    this.backBtn.on('pointerout', () => {
+      this.backBtn.setScale(0.18)
+    })
+
   }
 
   update() {
