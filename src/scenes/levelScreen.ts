@@ -6,9 +6,7 @@ export default class levelScreen extends Phaser.Scene {
 
 
     private levelBtns: Phaser.GameObjects.Image[] = [];
-    private bg: Phaser.GameObjects.Image
-    private sceneFlag = false;
-    private backBtn : Phaser.GameObjects.Image
+    private backBtn: Phaser.GameObjects.Image
 
     private levelCount = 8;
 
@@ -20,7 +18,7 @@ export default class levelScreen extends Phaser.Scene {
         PhaserGame.scale.setGameSize(640, 512);
 
 
-        this.bg = this.add.image(320, 256, "bg");
+        this.add.image(320, 256, "bg");
 
         this.backBtn = this.add.image(320, 20, "backBtn").setScale(0.18);
 

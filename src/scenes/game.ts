@@ -25,7 +25,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
   private movesCount = 0;
   private movesCountLabel: Phaser.GameObjects.Text
-  private levelsCountLabel : Phaser.GameObjects.Text
+  private levelsCountLabel: Phaser.GameObjects.Text
 
   private curLevel: number
 
@@ -74,7 +74,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
 
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
 
-    const tiles = map.addTilesetImage('tiles');
+    map.addTilesetImage('tiles');
 
     this.layer = map.createLayer(0, 'tiles');
 
@@ -88,7 +88,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
       this.createPlayerAnims();
 
     let movesCountLabelXpos = (level[0].length * 64) - 10;
-    let levelsCountLabelXpos = (level[0].length/1.8 * 64);
+    let levelsCountLabelXpos = (level[0].length / 1.8 * 64);
 
     this.movesCountLabel = this.add.text(movesCountLabelXpos, 20, `Moves : ${this.movesCount}`)
 
@@ -107,7 +107,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     this.retryBtn.on("pointerdown", () => {
       this.retryBtn.setScale(0.027);
       console.log("Pointer down ");
-      
+
     })
 
     this.retryBtn.on('pointerup', () => {
@@ -151,7 +151,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     this.backBtn.setInteractive();
 
     this.backBtn.on("pointerdown", () => {
-        this.backBtn.setScale(0.15)
+      this.backBtn.setScale(0.15)
     })
 
     this.backBtn.on('pointerup', () => {

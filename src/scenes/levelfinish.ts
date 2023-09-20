@@ -2,13 +2,11 @@ import * as Phaser from 'phaser'
 
 export default class levelfinish extends Phaser.Scene {
 
-    private buttonContainer : Phaser.GameObjects.Container
+    private buttonContainer: Phaser.GameObjects.Container
 
-    private curLevel : number = 1;
-
-    private retryBtn : Phaser.GameObjects.Image;
-    private nextBtn : Phaser.GameObjects.Image;
-    private homeBtn : Phaser.GameObjects.Image;
+    private retryBtn: Phaser.GameObjects.Image;
+    private nextBtn: Phaser.GameObjects.Image;
+    private homeBtn: Phaser.GameObjects.Image;
 
 
 
@@ -17,21 +15,21 @@ export default class levelfinish extends Phaser.Scene {
     }
 
 
-    create(data : {moves : number, curLevel : number, levelCount : number} = {moves : 0, curLevel : 1, levelCount : 1}) {
+    create(data: { moves: number, curLevel: number, levelCount: number } = { moves: 0, curLevel: 1, levelCount: 1 }) {
 
         this.buttonContainer = this.add.container();
 
         this.retryBtn = this.add.image(250, 400, "retryBtn").setScale(0.05);
-        
+
         // Retry Button events.
         this.retryBtn.setInteractive();
         this.retryBtn.on("pointerdown", () => {
             this.retryBtn.setScale(0.04);
         })
-        
+
         this.retryBtn.on('pointerup', () => {
             this.retryBtn.setScale(0.05);
-            this.scene.start('preloader', {data : data.curLevel})
+            this.scene.start('preloader', { data: data.curLevel })
         })
 
         this.retryBtn.on('pointerout', () => {
@@ -51,7 +49,7 @@ export default class levelfinish extends Phaser.Scene {
             data.curLevel %= data.levelCount;
             ++data.curLevel;
             localStorage.curLevel = data.curLevel;
-            this.scene.start('Game', {data : data.curLevel})
+            this.scene.start('Game', { data: data.curLevel })
         })
 
 
@@ -59,7 +57,7 @@ export default class levelfinish extends Phaser.Scene {
 
         // Home btn events.
         this.homeBtn.setInteractive();
-    
+
         this.homeBtn.on('pointerdown', () => {
             this.homeBtn.setScale(0.1);
         })
@@ -84,9 +82,9 @@ export default class levelfinish extends Phaser.Scene {
         const width = this.scale.width;
         const height = this.scale.height;
 
-        this.add.text(width * 0.5, height * 0.5, 'Level completed', {fontSize : 48}).setOrigin(0.5)
+        this.add.text(width * 0.5, height * 0.5, 'Level completed', { fontSize: 48 }).setOrigin(0.5)
 
-        this.add.text(width * 0.5, height * 0.6, `Moves : ${data.moves}`, {fontSize : 20}).setOrigin(0.5);
+        this.add.text(width * 0.5, height * 0.6, `Moves : ${data.moves}`, { fontSize: 20 }).setOrigin(0.5);
     }
 
 }

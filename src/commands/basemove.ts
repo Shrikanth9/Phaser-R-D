@@ -21,7 +21,7 @@ export default abstract class BaseMoveCommand {
         this.levelState = levelstate
     }
 
-    protected tweenMove(dir: direction, onstart: () => void, action: string) : boolean {
+    protected tweenMove(dir: direction, onstart: () => void, action: string): boolean {
 
         const basetween = basetweenforDir(dir, action);
 
@@ -81,7 +81,7 @@ export default abstract class BaseMoveCommand {
         this.scene.tweens.add(Object.assign(basetween, {
             targets: this.player,
             onStart: onstart,
-            onComplete: () : void => {
+            onComplete: (): void => {
                 this.stopPlayerAnimation();
                 this.levelState.allTargetsCovered()
 
@@ -89,7 +89,7 @@ export default abstract class BaseMoveCommand {
                     this.levelState.updateMoveCount(1);
                 }
 
-                else if(action === "undo") {
+                else if (action === "undo") {
                     this.levelState.updateMoveCount(-1);
                 }
             }

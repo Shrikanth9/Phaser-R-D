@@ -1,12 +1,10 @@
 import { direction } from '../constants/direction'
 
 import BaseMoveCommand from './basemove'
-export default class MoveLeftCommand extends BaseMoveCommand
-{
+export default class MoveLeftCommand extends BaseMoveCommand {
 
-      execute()
-	{
-		if(this.tweenMove(direction.LEFT, () => {
+	execute() {
+		if (this.tweenMove(direction.LEFT, () => {
 			this.player.anims.play('left', true)
 		}, "execute")) {
 			return true
@@ -15,8 +13,7 @@ export default class MoveLeftCommand extends BaseMoveCommand
 		return false;
 	}
 
-	undo()
-	{
+	undo() {
 		this.moveBox(direction.RIGHT, this.pushedBoxData)
 		this.tweenMove(direction.RIGHT, () => {
 			this.player.anims.play('right', true)

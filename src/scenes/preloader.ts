@@ -32,7 +32,7 @@ export default class preloader extends Phaser.Scene {
 
   create() {
 
-    if(!localStorage.curLevel) {
+    if (!localStorage.curLevel) {
       localStorage.curLevel = 1;
     }
     // this.scene.start('Game', { data: localStorage.curLevel });
@@ -43,21 +43,21 @@ export default class preloader extends Phaser.Scene {
 }
 
 const config = {
-    type: Phaser.AUTO,
-    width: 640,
-    height: 512,
-    physics: {
-      default: 'arcade',
-      arcade: {
-        gravity: { y: 200 }
-      }
-    },
-    scale : {
-      mode : Phaser.Scale.FIT,
-      autoCenter : Phaser.Scale.CENTER_BOTH
-    },
-    scene: [preloader, home, levelScreen, Game, levelfinish]
-  };
+  type: Phaser.AUTO,
+  width: 640,
+  height: 512,
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { y: 200 }
+    }
+  },
+  scale: {
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH
+  },
+  scene: [preloader, home, levelScreen, Game, levelfinish]
+};
 
-  
+
 export const PhaserGame = new Phaser.Game(config);

@@ -4,8 +4,8 @@ import { PhaserGame } from "./preloader";
 
 export default class Home extends Phaser.Scene {
 
-    private playBtn : Phaser.GameObjects.Image;
-    private helpBtn : Phaser.GameObjects.Image;
+    private playBtn: Phaser.GameObjects.Image;
+    private helpBtn: Phaser.GameObjects.Image;
 
 
     constructor() {
@@ -45,24 +45,24 @@ export default class Home extends Phaser.Scene {
             this.playBtn.setScale(0.1)
         })
 
-         // Settings Btn listeners.
-         this.helpBtn.setInteractive();
+        // Settings Btn listeners.
+        this.helpBtn.setInteractive();
 
-         this.helpBtn.on("pointerdown", () => {
-             this.helpBtn.setScale(0.18);
-         })
- 
- 
-         this.helpBtn.on('pointerup', () => {
-             this.helpBtn.setScale(0.2);
-             
+        this.helpBtn.on("pointerdown", () => {
+            this.helpBtn.setScale(0.18);
+        })
 
 
-         })
- 
-         this.helpBtn.on('pointerout', () => {
-             this.helpBtn.setScale(0.2)
-         })
+        this.helpBtn.on('pointerup', () => {
+            this.helpBtn.setScale(0.2);
+
+
+
+        })
+
+        this.helpBtn.on('pointerout', () => {
+            this.helpBtn.setScale(0.2)
+        })
 
 
     }

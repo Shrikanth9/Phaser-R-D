@@ -1,5 +1,5 @@
 export enum direction {
-    LEFT, 
+    LEFT,
     RIGHT,
     UP,
     DOWN
