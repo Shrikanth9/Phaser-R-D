@@ -6,6 +6,11 @@ export default class levelfinish extends Phaser.Scene {
 
     private curLevel : number = 1;
 
+    private retryBtn : Phaser.GameObjects.Image;
+    private nextBtn : Phaser.GameObjects.Image;
+    private homeBtn : Phaser.GameObjects.Image;
+
+
 
     constructor() {
         super('levelfinish')
@@ -16,45 +21,60 @@ export default class levelfinish extends Phaser.Scene {
 
         this.buttonContainer = this.add.container();
 
-        var retryBtn = this.add.image(300, 400, "retryBtn").setScale(0.05);
-        var nextBtn = this.add.image(400, 400, "nextBtn").setScale(0.35);
-
-
-        retryBtn.setInteractive();
-        nextBtn.setInteractive();
-
-
-        retryBtn.on("pointerdown", () => {
-            retryBtn.setScale(0.04);
+        this.retryBtn = this.add.image(250, 400, "retryBtn").setScale(0.05);
+        
+        // Retry Button events.
+        this.retryBtn.setInteractive();
+        this.retryBtn.on("pointerdown", () => {
+            this.retryBtn.setScale(0.04);
         })
-
-
-        retryBtn.on('pointerup', () => {
-            retryBtn.setScale(0.05);
+        
+        this.retryBtn.on('pointerup', () => {
+            this.retryBtn.setScale(0.05);
             this.scene.start('preloader', {data : data.curLevel})
         })
 
-        retryBtn.on('pointerout', () => {
-            retryBtn.setScale(0.05)
+        this.retryBtn.on('pointerout', () => {
+            this.retryBtn.setScale(0.05)
         })
 
-        nextBtn.on('pointerdown', () => {
-            nextBtn.setScale(0.3);
+        this.nextBtn = this.add.image(450, 400, "nextBtn").setScale(0.35);
+
+        // Next btn events.
+        this.nextBtn.setInteractive();
+        this.nextBtn.on('pointerdown', () => {
+            this.nextBtn.setScale(0.3);
         })
 
-        nextBtn.on('pointerup', () => {
-            nextBtn.setScale(0.35);
+        this.nextBtn.on('pointerup', () => {
+            this.nextBtn.setScale(0.35);
             data.curLevel %= data.levelCount;
             ++data.curLevel;
             localStorage.curLevel = data.curLevel;
             this.scene.start('Game', {data : data.curLevel})
         })
 
-        nextBtn.on('pointerout', () => {
-            nextBtn.setScale(0.35);
+
+        this.homeBtn = this.add.image(350, 400, "homeBtn").setScale(0.12);
+
+        // Home btn events.
+        this.homeBtn.setInteractive();
+    
+        this.homeBtn.on('pointerdown', () => {
+            this.homeBtn.setScale(0.1);
         })
 
-        this.buttonContainer.add([retryBtn, nextBtn])
+        this.homeBtn.on('pointerup', () => {
+            this.homeBtn.setScale(0.12);
+
+            this.scene.start("home")
+        })
+
+        this.homeBtn.on('pointerout', () => {
+            this.homeBtn.setScale(0.12);
+        })
+
+        this.buttonContainer.add([this.retryBtn, this.nextBtn, this.homeBtn])
 
         this.buttonContainer.x -= 30;
         this.buttonContainer.y += 10;
@@ -68,4 +88,5 @@ export default class levelfinish extends Phaser.Scene {
 
         this.add.text(width * 0.5, height * 0.6, `Moves : ${data.moves}`, {fontSize : 20}).setOrigin(0.5);
     }
+
 }

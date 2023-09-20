@@ -10,6 +10,8 @@ export default class levelScreen extends Phaser.Scene {
     private sceneFlag = false;
     private backBtn : Phaser.GameObjects.Image
 
+    private levelCount = 8;
+
     constructor() {
         super("levelScreen")
     }
@@ -38,7 +40,7 @@ export default class levelScreen extends Phaser.Scene {
             this.backBtn.setScale(0.18)
         })
 
-        for (let i = 0; i < 8; ++i) {
+        for (let i = 0; i < this.levelCount; ++i) {
 
             var levelBtn = this.add.image(115 + (i % 4) * 120, 120 + (Math.floor(i / 4) * 120), `levelBtn`).setScale(0.5)
             var levelText = this.add.text(100 + (i % 4) * 120, 95 + (Math.floor(i / 4) * 120), `${i + 1}`, { fontSize: "50px", fontStyle: "bold" })
@@ -53,7 +55,7 @@ export default class levelScreen extends Phaser.Scene {
 
     setEvents() {
 
-        for (let i = 0; i < 8; ++i) {
+        for (let i = 0; i < this.levelCount; ++i) {
 
             this.levelBtns[i].setInteractive();
 
