@@ -13,6 +13,7 @@ export default class Home extends Phaser.Scene {
     create() {
         PhaserGame.scale.setGameSize(640, 512);
         this.add.image(320, 256, "bg");
+        this.add.image(320, 200, "game_logo").setScale(0.5);
 
         this.playBtn = this.add.image(320, 400, "playBtn").setScale(0.1)
 

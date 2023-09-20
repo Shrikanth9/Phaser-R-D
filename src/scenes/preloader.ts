@@ -12,6 +12,7 @@ export default class preloader extends Phaser.Scene {
   }
 
   preload() {
+    this.load.image("game_logo", "assets/logo.png");
     this.load.image("homeBtn", "assets/homeBtn.png");
     this.load.image("retryBtn", "assets/retry.png");
     this.load.image("nextBtn", "assets/nextbtn.png");

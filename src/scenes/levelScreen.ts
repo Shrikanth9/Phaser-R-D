@@ -6,6 +6,8 @@ export default class levelScreen extends Phaser.Scene {
 
 
     private levelBtns : Phaser.GameObjects.Image[] = [];
+    private bg : Phaser.GameObjects.Image
+    private sceneFlag = false;
 
     constructor() {
         super("levelScreen")
@@ -14,7 +16,8 @@ export default class levelScreen extends Phaser.Scene {
     create() {
     PhaserGame.scale.setGameSize(640, 512);
 
-        this.add.image(320, 256, "bg");
+        
+        this.bg = this.add.image(320, 256, "bg");
 
         for(let i=0; i<8; ++i) {
             
@@ -42,7 +45,6 @@ export default class levelScreen extends Phaser.Scene {
             
             this.levelBtns[i].on("pointerdown", () => {
                 this.levelBtns[i].setScale(0.45)
-                this.levelBtns[i].removeInteractive();
                 this.scene.start("Game", {data : (i + 1)})
             })
 
