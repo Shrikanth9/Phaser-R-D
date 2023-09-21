@@ -5,6 +5,7 @@
         "strictNullChecks": false
     },
     "include": [
-        "./src/**/*"
+        "./src/**/*",
+        // "node_modules/phaser3-rex-plugins-types"
     ]
 }

@@ -1,8 +1,12 @@
 import * as Phaser from "phaser"
 import Game from "./game"
 import levelfinish from "./levelfinish";
-import home from "./home";
+import Home from "./home";
 import levelScreen from "./levelScreen";
+
+// import BBCodeTextPlugin from '../Plugins/raw.githubusercontent.com_rexrainbow_phaser3-rex-notes_master_dist_rexbbcodetextplugin.min';
+
+import BBCodeTextPlugin from 'phaser3-rex-plugins/plugins/bbcodetext-plugin.js';
 
 
 export default class preloader extends Phaser.Scene {
@@ -32,6 +36,7 @@ export default class preloader extends Phaser.Scene {
 
   create() {
 
+
     if (!localStorage.curLevel) {
       localStorage.curLevel = 1;
     }
@@ -46,6 +51,14 @@ const config = {
   type: Phaser.AUTO,
   width: 640,
   height: 512,
+  plugins: {
+    global: [{
+      key: 'rexBBCodeTextPlugin',
+      plugin: BBCodeTextPlugin,
+      start: true
+    },
+    ]
+  },
   physics: {
     default: 'arcade',
     arcade: {
@@ -56,7 +69,7 @@ const config = {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH
   },
-  scene: [preloader, home, levelScreen, Game, levelfinish]
+  scene: [preloader, Home, levelScreen, Game, levelfinish]
 };
 
 
