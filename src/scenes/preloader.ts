@@ -3,9 +3,6 @@ import Game from "./game"
 import levelfinish from "./levelfinish";
 import Home from "./home";
 import levelScreen from "./levelScreen";
-
-// import BBCodeTextPlugin from '../Plugins/raw.githubusercontent.com_rexrainbow_phaser3-rex-notes_master_dist_rexbbcodetextplugin.min';
-
 import RexUIPlugin from 'phaser3-rex-plugins/templates/ui/ui-plugin.js';
 
 
@@ -70,9 +67,9 @@ const config = {
     scene: [{
       key: 'rexUI',
       plugin: RexUIPlugin,
-      mapping: 'rexUI'
+      mapping: 'rexUI',
     },
-      // ...
+      
     ]
   },
 };
