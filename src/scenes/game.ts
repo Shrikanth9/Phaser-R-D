@@ -106,6 +106,10 @@ export default class Game extends Phaser.Scene implements ILevelState {
         command.undo()
       }
 
+      else {
+        this.player.anims.play("idle", true)
+      }
+
     })
 
     this.undoBtn.on('pointerout', () => {
@@ -264,25 +268,33 @@ export default class Game extends Phaser.Scene implements ILevelState {
   }
 
   private createPlayerAnims() {
+
+    this.anims.create({
+      key: 'idle',
+      frames: [{ key: 'tiles', frame: 52 }],
+      frameRate: 10,
+      repeat: 1
+    })
+
     this.anims.create({
       key: 'idle-left',
       frames: [{ key: 'tiles', frame: 81 }],
       frameRate: 10,
-      repeat: -1
+      repeat: 1
     })
 
     this.anims.create({
       key: 'idle-right',
       frames: [{ key: 'tiles', frame: 78 }],
       frameRate: 10,
-      repeat: -1
+      repeat: 1
     })
 
     this.anims.create({
       key: 'idle-up',
       frames: [{ key: 'tiles', frame: 55 }],
       frameRate: 10,
-      repeat: -1
+      repeat: 1
     })
 
     this.anims.create({
