@@ -1,6 +1,7 @@
 import { direction} from "../constants/direction";
 import IBasetween from "../interfaces/tweenbase";
 
+// Returns the baseTween for the given direction.
 export const basetweenforDir = (dir : number, action : string) => {
 
     const basetween : IBasetween = {

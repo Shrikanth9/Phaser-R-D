@@ -1,3 +1,4 @@
+// Gameplay methods declaration.
 export default interface ILevelState {
 	getBoxAt(x: number, y: number): { box: Phaser.GameObjects.Sprite, color: number } | undefined
 	hasWallAt(x: number, y: number): boolean

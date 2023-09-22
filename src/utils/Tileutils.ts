@@ -1,5 +1,6 @@
 import { direction } from "../constants/direction";
 
+// Returns the X&Y offset for the tweening player.
 export const offsetfordirection = (dir: direction, steps : number) => {
     switch (dir) {
         case direction.LEFT:

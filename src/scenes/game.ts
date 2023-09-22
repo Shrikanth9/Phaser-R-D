@@ -66,6 +66,8 @@ export default class Game extends Phaser.Scene implements ILevelState {
     setBtnEvents(this, this.retryBtn, 0.027, "Game", { data: this.curLevel })
 
     var level = data[`level${this.curLevel}`];
+
+    // Sets the canvas size according to the levelData (2D array) dimensions.
     PhaserGame.scale.setGameSize(level[0].length * 64, level.length * 64);
 
     const map = this.make.tilemap({ data: level, tileWidth: 64, tileHeight: 64 })
@@ -80,10 +82,12 @@ export default class Game extends Phaser.Scene implements ILevelState {
     if (!this.anims.exists('idle-left'))
       this.createPlayerAnims();
 
+    // MovesCount label.
     let movesCountLabelXpos = (level[0].length * 64) - 10;
     this.movesCountLabel = this.add.text(movesCountLabelXpos, 20, `Moves : ${this.movesCount}`)
     this.movesCountLabel.setOrigin(1);
 
+    // LevelsCount label.
     let levelsCountLabelXpos = (level[0].length / 1.8 * 64);
     this.levelsCountLabel = this.add.text(levelsCountLabelXpos, 20, `Level : ${this.curLevel}`)
     this.levelsCountLabel.setOrigin(1);
@@ -124,6 +128,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
       return
     }
 
+    // Below values will only be true when user presses the key. (It avoids continuous event fire)   
     const justLeft = Phaser.Input.Keyboard.JustDown(this.cursors.left);
     const justRight = Phaser.Input.Keyboard.JustDown(this.cursors.right);
     const justUp = Phaser.Input.Keyboard.JustDown(this.cursors.up);
@@ -160,6 +165,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     }
   }
 
+  // Searches and returns box (if any) at the given position.
   getBoxAt(x: number, y: number) {
     const keys = Object.keys(this.boxesByColor);
 
@@ -179,7 +185,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     return undefined
   }
 
-
+  // Checks for the wall at the given position.
   hasWallAt(x: number, y: number) {
     if (!this.layer) {
       return false;
@@ -194,6 +200,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     return tile.index === 100
   }
 
+  // Checks for the diamond at the given position.
   hasTargetAt(x: number, y: number, tileIndex: number) {
     if (!this.layer) {
       return false;
@@ -228,6 +235,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     console.log(this.targetsCoveredByColor);
   }
 
+  // Stores all the boxes in an array.
   private extractBoxes(layer: Phaser.Tilemaps.TilemapLayer) {
 
     const boxColors = [
@@ -247,7 +255,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     })
   }
 
-
+  // Checks if all the diamonds are overlapped by boxes (i.e Level is Completed)
   allTargetsCovered() {
     const targetcolors = Object.keys(this.targetsCoveredByColor);
 
@@ -269,6 +277,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
     }
   }
 
+  // Creates Idle and Frame by Frame walking animations for the player.
   private createPlayerAnims() {
 
     this.anims.create({
@@ -303,7 +312,7 @@ export default class Game extends Phaser.Scene implements ILevelState {
       key: 'idle-down',
       frames: [{ key: 'tiles', frame: 52 }],
       frameRate: 10,
-      repeat: -1
+      repeat: 1
     })
 
     this.anims.create({

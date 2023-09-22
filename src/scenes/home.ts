@@ -17,11 +17,8 @@ export default class Home extends Phaser.Scene {
         super("home")
     }
 
-    preload() {
-
-    }
-
     create() {
+        // Sets the canvas size.
         PhaserGame.scale.setGameSize(640, 512);
 
         this.add.image(320, 256, "bg");
@@ -39,6 +36,7 @@ export default class Home extends Phaser.Scene {
 
     }
 
+    // Help button events.
     helpEvents() {
 
         this.helpBtn.setInteractive();
@@ -58,6 +56,7 @@ export default class Home extends Phaser.Scene {
         })
     }
 
+    // Show Instruction page.
     showInstruction() {
         let instContainer = this.add.container();
 
@@ -80,6 +79,7 @@ export default class Home extends Phaser.Scene {
 
         instContainer.add([black_bg, instPage, text1, text2, text3])
 
+        // Tweening the texts.
         this.tweens.add({
             targets: text1,
             alpha: 1,
@@ -102,6 +102,7 @@ export default class Home extends Phaser.Scene {
 
         black_bg.setInteractive();
 
+        // Event to close the Instruction page.
         black_bg.on("pointerdown", () => {
             this.tweens.add({
                 targets: instContainer,

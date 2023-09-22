@@ -16,6 +16,8 @@ export default class levelScreen extends Phaser.Scene {
     }
 
     create() {
+        
+        // Sets the canvas size.
         PhaserGame.scale.setGameSize(640, 512);
 
         this.add.image(320, 256, "bg");

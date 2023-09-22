@@ -1,3 +1,11 @@
+// Level data (2D array) : Collection of Frame numbers which is mapped to 2D tilemap in the Game Scene to render the level.
+
+/* 0   - Empty, 
+   9   - Box,
+   52  - Player. 
+   64  - Diamond,
+   100 - Wall, 
+*/
 
 
 const level1 = [
@@ -99,12 +107,6 @@ const level8 = [
     [100, 0, 0, 100, 0, 0, 100, 0, 0, 0, 100, 100],
     [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
 ]
-
-const level9 = [
-    []
-]
-
-
 
 
 export { level1, level2, level3, level4, level5, level6, level7, level8 }

@@ -21,6 +21,7 @@ export default abstract class BaseMoveCommand {
         this.levelState = levelstate
     }
 
+    // Gameplay logic here.
     protected tweenMove(dir: direction, onstart: () => void, action: string): boolean {
 
         const basetween = basetweenforDir(dir, action);
@@ -42,6 +43,8 @@ export default abstract class BaseMoveCommand {
         }
 
         const boxData = this.levelState.getBoxAt(x, y);
+
+        // To check if box needs to be tweened (i.e Player to push the box).
         if (boxData) {
 
             this.pushedBoxData = boxData
@@ -54,6 +57,7 @@ export default abstract class BaseMoveCommand {
                 return false;
             }
 
+            // Check if another box Interfers when Player tries to push the box.
             const nextBoxData = this.levelState.getBoxAt(nx, ny);
 
             if (nextBoxData) {
@@ -62,15 +66,19 @@ export default abstract class BaseMoveCommand {
             const tilecolor = boxToTileColor(boxData.color)
             const coveredTarget = this.levelState.hasTargetAt(boxData.box.x, boxData.box.y, tilecolor);
 
+            // Reduce diamond collected count if the box to be pushed is already overlapping diamond.
             if (coveredTarget) {
                 this.levelState.changeColorCount(tilecolor, -1)
 
             }
 
+            // Tweening the box.
             this.scene.tweens.add(Object.assign(basetween, {
                 targets: boxData.box,
                 onComplete: () => {
                     const coveredTarget = this.levelState.hasTargetAt(boxData.box.x, boxData.box.y, tilecolor);
+
+                    // Increment diamond collected count if box overlapping diamond after push is Complete.
                     if (coveredTarget) {
                         this.levelState.changeColorCount(tilecolor, 1);
                     }
@@ -78,6 +86,8 @@ export default abstract class BaseMoveCommand {
             }))
 
         }
+
+        // Tweening the player.
         this.scene.tweens.add(Object.assign(basetween, {
             targets: this.player,
             onStart: onstart,
@@ -98,6 +108,7 @@ export default abstract class BaseMoveCommand {
         return true;
     }
 
+    // Idle the player.
     protected stopPlayerAnimation() {
         if (!this.player) {
             return
@@ -109,6 +120,7 @@ export default abstract class BaseMoveCommand {
         }
     }
 
+    // UNDO the box movement.
     protected moveBox(direction: direction, boxData: { box: Phaser.GameObjects.Sprite, color: number }) {
         if (!boxData) {
             return
@@ -123,9 +135,11 @@ export default abstract class BaseMoveCommand {
 
         const coveredTarget = this.levelState.hasTargetAt(box.x, box.y, tileColor)
 
+        // Reduce diamond collected count if box to be tweened is already overlapping diamond.
         if (coveredTarget) {
             this.levelState.changeColorCount(tileColor, -1)
         }
+
 
         this.scene.tweens.add(Object.assign(
             baseTween,
@@ -133,6 +147,8 @@ export default abstract class BaseMoveCommand {
                 targets: box,
                 onComplete: () => {
                     const coveredTarget = this.levelState.hasTargetAt(box.x, box.y, color)
+
+                    // Increment diamond collected if box overlaps diamond after tween.
                     if (coveredTarget) {
                         this.levelState.changeColorCount(color, 1)
                     }

@@ -1,3 +1,5 @@
+// Converts given boxFrame to its respective diamond and vice versa (Only Green Box and Green diamond is used now)
+
 import * as color from "../constants/colors"
 
 export const boxToTileColor = (boxColor: number) => {

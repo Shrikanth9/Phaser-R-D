@@ -1,3 +1,5 @@
+// Frames of each colored boxes and diamonds in the loaded Sokoban spritesheet.
+
 const ORANGE_BOX = 6;
 const RED_BOX = 7;
 const BLUE_BOX = 8;
