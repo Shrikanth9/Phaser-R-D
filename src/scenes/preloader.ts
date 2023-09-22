@@ -26,7 +26,9 @@ export default class preloader extends Phaser.Scene {
     this.load.image("helpBtn", "assets/help.png")
     this.load.image("homeBtn", "assets/homeBtn.png")
     this.load.image("bg", "assets/homescreen.png")
+    this.load.image("black_bg", "assets/black_Bg.png")
     this.load.image("playBtn", "assets/play.png")
+    this.load.image("instruction", "assets/instruction.png")
 
     this.load.spritesheet('tiles', 'assets/sokoban_tilesheet.png', {
       frameWidth: 64,

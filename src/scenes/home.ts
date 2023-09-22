@@ -7,7 +7,7 @@ import RexUIPlugin from 'phaser3-rex-plugins/templates/ui/ui-plugin.js';
 
 export default class Home extends Phaser.Scene {
 
-    rexUI : RexUIPlugin;
+    rexUI: RexUIPlugin;
 
     private playBtn: Phaser.GameObjects.Image;
     private helpBtn: Phaser.GameObjects.Image;
@@ -18,9 +18,7 @@ export default class Home extends Phaser.Scene {
     }
 
     preload() {
-        // this.load.scenePlugin({key : 'rexbbcodetextplugin', 
-        // url : 'https://raw.githubusercontent.com/rexrainbow/phaser3-rex-notes/master/dist/rexbbcodetextplugin.min.js', 
-        // sceneKey : "rexplugin"});
+
     }
 
     create() {
@@ -37,23 +35,27 @@ export default class Home extends Phaser.Scene {
         this.helpBtn = this.add.image(600, 30, "helpBtn").setScale(0.2);
         setBtnEvents(this, this.helpBtn, 0.18, "home", {})
 
-        var config = {x : 100, y : 100}
 
-        var s1 = "hello";
-                var text = this.rexUI.add.BBCodeText(100, 30, s1);
-                console.log(text.getWrappedText());
-                console.log(text.getPlainText());
-                console.log(text.getText(undefined, 1, 4));
-        
-                this.input.once('pointerdown', function () {
-                    // Change size of image
-                    text.addImage('key', {
-                        key: 'key',
-                        width: 64,
-                    })
-        
-                    text.updateText()
-                })
+        this.add.image(400, 300, "black_bg").setAlpha(0.8);
+        this.add.image(300, 250, "instruction").setScale(0.5);
+
+        var instContainer = this.add.container();
+
+        var s1 = `[color=black][b][size=13]1. Use keyboard arrow keys to Control
+   the movement of player.[/size][/b][/color]`;
+
+        var s2 = `[color=black][b][size=13]2. To complete a level you need to 
+   push all the boxes onto the diamonds.[/size][/b][/color]`
+
+        var s3 = `[color=black][b][size=13]3. Each level gets harder as you 
+   progress through the game.[/size][/b][/color]`
+
+        var text1 = this.rexUI.add.BBCodeText(130, 100, s1);
+        var text2 = this.rexUI.add.BBCodeText(130, 200, s2);
+        var text3 = this.rexUI.add.BBCodeText(130, 300, s3);
+
+        instContainer.add([text1, text2, text3]);
 
     }
+
 }
