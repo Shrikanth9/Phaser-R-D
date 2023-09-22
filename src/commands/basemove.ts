@@ -146,11 +146,11 @@ export default abstract class BaseMoveCommand {
             {
                 targets: box,
                 onComplete: () => {
-                    const coveredTarget = this.levelState.hasTargetAt(box.x, box.y, color)
+                    const coveredTarget = this.levelState.hasTargetAt(box.x, box.y, tileColor)
 
                     // Increment diamond collected if box overlaps diamond after tween.
                     if (coveredTarget) {
-                        this.levelState.changeColorCount(color, 1)
+                        this.levelState.changeColorCount(tileColor, 1)
                     }
                 }
             }
