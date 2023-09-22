@@ -49,19 +49,21 @@ export default class Game extends Phaser.Scene implements ILevelState {
   }
 
   create(leveldata: any) {
+    this.curLevel = leveldata.data;
+
     this.moves = [];
+
+    
+    this.undoBtn = this.add.image(80, 20, "undoBtn").setScale(0.06);
+    this.undoEvents();
+    
+    this.backBtn = this.add.image(130, 20, "backBtn").setScale(0.18);
+    setBtnEvents(this, this.backBtn, 0.15, "levelScreen", {})
+    
+    
 
     this.retryBtn = this.add.image(30, 20, "retryBtn").setScale(0.03);
     setBtnEvents(this, this.retryBtn, 0.027, "Game", { data: this.curLevel })
-
-    this.undoBtn = this.add.image(80, 20, "undoBtn").setScale(0.06);
-    this.undoEvents();
-
-    this.backBtn = this.add.image(130, 20, "backBtn").setScale(0.18);
-    setBtnEvents(this, this.backBtn, 0.15, "levelScreen", {})
-
-
-    this.curLevel = leveldata.data;
 
     var level = data[`level${this.curLevel}`];
     PhaserGame.scale.setGameSize(level[0].length * 64, level.length * 64);
