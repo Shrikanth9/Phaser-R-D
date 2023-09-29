@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import Game from "./Game"
+import LevelScreen from './LevelScreen';
 
 export default class Preloader extends Phaser.Scene
 {
@@ -28,7 +29,7 @@ export default class Preloader extends Phaser.Scene
     }
 
     create() {
-        this.scene.start("game");
+        this.scene.start("levelscreen");
     }
 
 }
@@ -48,7 +49,7 @@ const config = {
             gravity : {y : 0}
         }
     },
-    scene: [Preloader, Game]
+    scene: [Preloader, LevelScreen, Game]
 };
 
 export const phaserGame = new Phaser.Game(config);
