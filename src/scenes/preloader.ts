@@ -26,9 +26,10 @@ export default class Preloader extends Phaser.Scene
         this.load.image("staticGround", "assets/staticGround.png")
         this.load.image("stone-1", "assets/stone1.png")
         this.load.image("grassStone", "assets/grassStone.png");
+        this.load.image("concrete", "assets/concreteStone.png")
         this.load.image("wrong", "assets/wrong.png")
         this.load.image("right", "assets/right.png")
-        
+        this.load.image("ground", "assets/ground.png")
     }
 
     create() {
@@ -49,7 +50,7 @@ const config = {
     physics : {
         default : 'arcade',
         arcade : {
-            gravity : {y : 0}
+            debug : true
         }
     },
     scene: [Preloader, LevelScreen, Game]
