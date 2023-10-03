@@ -30,6 +30,7 @@ export default class Preloader extends Phaser.Scene
         this.load.image("wrong", "assets/wrong.png")
         this.load.image("right", "assets/right.png")
         this.load.image("ground", "assets/ground.png")
+        this.load.image("rays", "assets/rays.png")
     }
 
     create() {
