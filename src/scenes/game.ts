@@ -7,25 +7,28 @@ export default class Game extends Phaser.Scene {
     private boxDestroyed: number = 0;
     private gameState: string = "inProgress"
 
+    private player : Phaser.Physics.Matter.Image;
+    private ground : Phaser.Physics.Matter.Image
+
+    private baseBox : Phaser.Physics.Matter.Image
+
+    private gameFlag = false;
+
 
     constructor() {
         super('game');
     }
 
     create(levelData: any) {
+        this.gameFlag = false;
         let curLevel = levelData.curLevel;
+
+        this.boxDestroyed = 0;
+        
         let bg = this.add.image(960, 382, "background");
-        let ground = this.matter.add.image(960, 1000, "ground", null, { isStatic: true }).setTint(0x694461)
+        this.ground = this.matter.add.image(960, 1000, "ground", null, { isStatic: true }).setTint(0x694461)
 
-        let player = this.matter.add.image(460, 460, "player")
-
-        // this.matter.world.on("collisionstart", (event, bodyA, bodyB) => {
-        //     if (this.gameState === "inProgress") {
-        //         this.gameState = "Game over"
-        //         console.log(bodyA, bodyB)
-        //     }
-        // })
-
+        this.player = this.matter.add.image(460, 460, "player")
         let backBtn = this.add.image(150, 100, "backBtn").setScale(0.6);
 
         this.add.text(1850, 100, `Level ${curLevel}`, { fontSize: "40px", fontStyle: "bold" }).setOrigin(1)
@@ -34,6 +37,16 @@ export default class Game extends Phaser.Scene {
         this.generateLevel();
     }
 
+
+    update(): void {
+        if(this.player.y > this.baseBox.y && !this.gameFlag) {
+            this.gameState = "fail"
+            this.levelfinish(this.gameState);
+            this.gameFlag = true;
+            console.log(this.gameState)
+            console.log(this.player.y, this.baseBox.y)
+        }
+    }
 
     generateLevel() {
 
@@ -47,7 +60,7 @@ export default class Game extends Phaser.Scene {
         this.stones[2] = this.matter.add.image(400, 660, "concrete")
         this.stones[3] = this.matter.add.image(502, 660, "concrete")
 
-        let staticGround = this.matter.add.image(460, 558, "staticGround")
+        this.baseBox = this.matter.add.image(460, 558, "staticGround")
 
 
         this.input.on("pointerup", (mouse: any) => {
@@ -61,10 +74,12 @@ export default class Game extends Phaser.Scene {
 
                            if (this.boxDestroyed === 4) {
                             this.time.addEvent({
-                                delay: 2000, callback: () => {
+                                delay: 3000, callback: () => {
                                     if (this.gameState === "inProgress") {
-                                        this.gameState = "Game complete"
+                                        this.gameState = "complete"
                                         console.log(this.gameState)
+                                        this.gameFlag = true;
+                                        this.levelfinish(this.gameState)
                                     }
                                 }
                             })
@@ -78,8 +93,11 @@ export default class Game extends Phaser.Scene {
     }
 
 
-    levelfinish() {
-        this.add.image(960, 540, "completeText").setDepth(5)
+    levelfinish(status : string) {
+
+        let textName = status === "complete" ? "completeText" : "failText"
+
+        this.add.image(960, 540, textName).setDepth(5)
         let rays = this.add.image(960, 540, "rays").setScale(3);
 
         this.tweens.add({
