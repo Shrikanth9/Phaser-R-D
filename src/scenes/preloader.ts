@@ -48,8 +48,8 @@ const config = {
         autoCenter : Phaser.Scale.CENTER_BOTH
     },
     physics : {
-        default : 'arcade',
-        arcade : {
+        default : 'matter',
+        matter : {
             debug : true
         }
     },
