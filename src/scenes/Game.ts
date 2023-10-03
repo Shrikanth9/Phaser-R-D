@@ -1,16 +1,18 @@
 import * as Phaser from 'phaser';
 import { setBtnEvents } from '../utils/EventUtils';
 
+import * as data from "../constants/levelData"
+
 export default class Game extends Phaser.Scene {
 
     private stones: Phaser.Physics.Matter.Image[] = [];
     private boxDestroyed: number = 0;
     private gameState: string = "inProgress"
 
-    private player : Phaser.Physics.Matter.Image;
-    private ground : Phaser.Physics.Matter.Image
+    private player: Phaser.Physics.Matter.Image;
+    private ground: Phaser.Physics.Matter.Image
 
-    private baseBox : Phaser.Physics.Matter.Image
+    private baseBox: Phaser.Physics.Matter.Image
 
     private gameFlag = false;
 
@@ -20,15 +22,17 @@ export default class Game extends Phaser.Scene {
     }
 
     create(levelData: any) {
+
+        this.stones = [];
         this.gameFlag = false;
         let curLevel = levelData.curLevel;
 
         this.boxDestroyed = 0;
-        
+
         let bg = this.add.image(960, 382, "background");
         this.ground = this.matter.add.image(960, 1000, "ground", null, { isStatic: true }).setTint(0x694461)
 
-        this.player = this.matter.add.image(460, 460, "player")
+        this.player = this.matter.add.image(data.level1.player.positions.x, data.level1.player.positions.y, "player")
         let backBtn = this.add.image(150, 100, "backBtn").setScale(0.6);
 
         this.add.text(1850, 100, `Level ${curLevel}`, { fontSize: "40px", fontStyle: "bold" }).setOrigin(1)
@@ -39,7 +43,7 @@ export default class Game extends Phaser.Scene {
 
 
     update(): void {
-        if(this.player.y > this.baseBox.y && !this.gameFlag) {
+        if (this.player.y > this.baseBox.y && !this.gameFlag) {
             this.gameState = "fail"
             this.levelfinish(this.gameState);
             this.gameFlag = true;
@@ -51,16 +55,20 @@ export default class Game extends Phaser.Scene {
     generateLevel() {
 
 
-        let grassStone = this.matter.add.image(400, 870, "grassStone")
-
-        this.stones[0] = this.matter.add.image(555, 870, "stone-1");
-        this.stones[1] = this.matter.add.image(450, 765, "stone-1");
+        let grassStone = this.matter.add.image(data.level1.grassStone.positions.x, data.level1.grassStone.positions.y, "grassStone")
 
 
-        this.stones[2] = this.matter.add.image(400, 660, "concrete")
-        this.stones[3] = this.matter.add.image(502, 660, "concrete")
+        for (let i = 0; i < data.level1.gateStoneCount; ++i) {
 
-        this.baseBox = this.matter.add.image(460, 558, "staticGround")
+            this.stones.push(this.matter.add.image(data.level1.gateStone.positions[i].x, data.level1.gateStone.positions[i].y, "gateStone"));
+        }
+
+
+        for(let i=0; i<data.level1.concreteCount; ++i) {
+            this.stones.push(this.matter.add.image(data.level1.concrete.positions[i].x, data.level1.concrete.positions[i].y, "concrete"))
+        }
+
+        this.baseBox = this.matter.add.image(data.level1.baseStone.positions.x, data.level1.baseStone.positions.y, "staticGround")
 
 
         this.input.on("pointerup", (mouse: any) => {
@@ -72,7 +80,7 @@ export default class Game extends Phaser.Scene {
                         this.stones[i].destroy()
                         ++this.boxDestroyed;
 
-                           if (this.boxDestroyed === 4) {
+                        if (this.boxDestroyed === 4) {
                             this.time.addEvent({
                                 delay: 3000, callback: () => {
                                     if (this.gameState === "inProgress") {
@@ -93,7 +101,7 @@ export default class Game extends Phaser.Scene {
     }
 
 
-    levelfinish(status : string) {
+    levelfinish(status: string) {
 
         let textName = status === "complete" ? "completeText" : "failText"
 
@@ -101,11 +109,11 @@ export default class Game extends Phaser.Scene {
         let rays = this.add.image(960, 540, "rays").setScale(3);
 
         this.tweens.add({
-            targets : rays,
-            duration : 7000,
-            angle : "+=360",
-            repeat : -1,
-            onRepeat : () => {
+            targets: rays,
+            duration: 7000,
+            angle: "+=360",
+            repeat: -1,
+            onRepeat: () => {
                 rays.angle = 0
             }
         })

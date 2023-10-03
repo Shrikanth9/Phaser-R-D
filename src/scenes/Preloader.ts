@@ -24,7 +24,7 @@ export default class Preloader extends Phaser.Scene
         this.load.image("pinkLine", "assets/pinkBG.png")
         this.load.image("pinkLineCross", "assets/pinkLineCross.png")
         this.load.image("staticGround", "assets/staticGround.png")
-        this.load.image("stone-1", "assets/stone1.png")
+        this.load.image("gateStone", "assets/stone1.png")
         this.load.image("grassStone", "assets/grassStone.png");
         this.load.image("concrete", "assets/concreteStone.png")
         this.load.image("wrong", "assets/wrong.png")
