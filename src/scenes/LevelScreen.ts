@@ -3,32 +3,32 @@ import { setBtnEvents } from "../utils/EventUtils";
 
 export default class LevelScreen extends Phaser.Scene {
 
-    private levelCount = 4;
+    private levelCount = 12;
     private unlockedLevels = 1;
-    private levelBtns : Phaser.GameObjects.Image[] = [];
+    private levelBtns: Phaser.GameObjects.Image[] = [];
 
     constructor() {
         super("levelscreen")
     }
 
     preload() {
-        
+
     }
 
     create() {
         let bg = this.add.image(960, 540, "background");
 
 
-        if(!localStorage.curLevel) {
+        if (!localStorage.curLevel) {
             localStorage.curLevel = 1;
         }
         else {
-            this.unlockedLevels = localStorage.curLevel;    
+            this.unlockedLevels = localStorage.curLevel;
         }
 
 
-        let levelBtnname : string;
-        let isCompleted : string
+        let levelBtnname: string;
+        let isCompleted: string
 
 
         for (let i = 0; i < this.levelCount; ++i) {
@@ -38,13 +38,17 @@ export default class LevelScreen extends Phaser.Scene {
             isCompleted = levelBtnname === "levelCompleteBlock" ? "right" : "wrong"
 
             let levelBtn = this.add.image(400 + (i % 4) * 300, 300 + (Math.floor(i / 4) * 300), levelBtnname)
-            this.add.text(425 + (i % 4) * 300, 320 + (Math.floor(i / 4) * 300), `${i + 1}`, { fontSize: "60px", fontStyle: "bold", color : "black"})
+            this.add.text(485 + (i % 4) * 300, 380 + (Math.floor(i / 4) * 300), `${i + 1}`, { fontSize: "60px", fontStyle: "bold", color: "black" }).setOrigin(1)
 
             this.add.image(levelBtn.x + levelBtn.width / 2, levelBtn.y + levelBtn.height / 2, isCompleted)
 
             this.levelBtns[i] = levelBtn;
-            setBtnEvents(this, this.levelBtns[i], 0.9, "game", { curLevel: (i + 1) })
 
+            if (levelBtnname === "levelCompleteBlock") {
+
+                setBtnEvents(this, this.levelBtns[i], 0.9, "game", { curLevel: (i + 1) })
+
+            }
         }
 
 
