@@ -97,6 +97,7 @@ export default class Game extends Phaser.Scene {
                                 console.log(this.gameState)
                                 this.gameFlag = true;
                                 this.levelfinish(this.gameState)
+                                ++localStorage.curLevel;
                             }
                         }
                     }

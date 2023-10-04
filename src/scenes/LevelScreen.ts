@@ -11,10 +11,21 @@ export default class LevelScreen extends Phaser.Scene {
         super("levelscreen")
     }
 
+    preload() {
+        
+    }
+
     create() {
         let bg = this.add.image(960, 540, "background");
 
-        this.unlockedLevels = 1;    
+
+        if(!localStorage.curLevel) {
+            localStorage.curLevel = 1;
+        }
+        else {
+            this.unlockedLevels = localStorage.curLevel;    
+        }
+
 
         let levelBtnname : string;
         let isCompleted : string
