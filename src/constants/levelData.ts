@@ -86,19 +86,20 @@ const level5: IlevelData = {
 }
 
 const level6: IlevelData = {
-    "player": { "positions": { x: 700, y: 156 } },
+    "player": { "positions": { x: 627, y: 156 } },
 
-    "grassBox": { "positions": [{ x: 530, y: 870 }, {x : 680, y : 870}, {x : 1080, y : 870}] },
+    "grassBox": { "positions": [{ x: 1284, y: 870 }] },
 
-    "gateStone": { "positions": [{ x: 580, y: 666 }, { x: 782, y: 666 }, { x: 680, y: 564 }, {x : 680, y : 360}] },
-    "concrete": { "positions": [{ x: 696, y: 258 }, { x: 635, y: 462 }, { x: 737, y: 462 }, { x: 530, y: 768 }, { x: 680, y: 768 }, 
-                                { x: 830, y: 768 }, { x: 1080, y: 768 }, { x: 110, y: 870 }, { x: 830, y: 870 }, { x: 1724, y: 870 }] },
+    "gateStone": { "positions": [{ x: 630, y: 360 }, { x: 1133, y: 768 }] },
+    "concrete": { "positions": [{ x: 627, y: 258 }, { x: 530, y: 462 }, { x: 730, y: 462 }, { x: 530, y: 564 }, { x: 730, y: 564 }, 
+                                { x: 530, y: 666 }, { x: 730, y: 666 }, {x : 1184, y : 664}, { x: 530, y: 768 }, { x: 730, y: 768 }, 
+                                { x: 530, y: 870 }, {x : 730, y : 870}, {x : 1182, y : 870}]},
 
-    "gateStoneCount": 4,
-    "concreteCount": 10,
-    "totalStoneCount": 14,
+    "gateStoneCount": 2,
+    "concreteCount": 13,
+    "totalStoneCount": 15,
 
-    "grassBoxCount" : 3,
+    "grassBoxCount" : 1,
 }
 
 
