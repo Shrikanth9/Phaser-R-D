@@ -4,7 +4,7 @@ import { setBtnEvents } from "../utils/EventUtils";
 export default class LevelScreen extends Phaser.Scene {
 
     private levelCount = 4;
-    private unlockedLevels = 0;
+    private unlockedLevels = 1;
     private levelBtns : Phaser.GameObjects.Image[] = [];
 
     constructor() {
@@ -13,6 +13,8 @@ export default class LevelScreen extends Phaser.Scene {
 
     create() {
         let bg = this.add.image(960, 540, "background");
+
+        this.unlockedLevels = 1;    
 
         let levelBtnname : string;
         let isCompleted : string

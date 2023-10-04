@@ -1,8 +1,8 @@
 import * as Phaser from 'phaser';
 import { setBtnEvents } from '../utils/EventUtils';
 
-import * as data from "../constants/levelData"
-
+import * as levelConfig from "../constants/levelData"
+import { IlevelData } from '../interfaces/levelInteface';
 export default class Game extends Phaser.Scene {
 
     private stones: Phaser.Physics.Matter.Image[] = [];
@@ -16,23 +16,29 @@ export default class Game extends Phaser.Scene {
 
     private gameFlag = false;
 
+    private levelData: IlevelData;
+
 
     constructor() {
         super('game');
     }
 
-    create(levelData: any) {
+    create(data: any) {
 
         this.stones = [];
         this.gameFlag = false;
-        let curLevel = levelData.curLevel;
+        this.gameState = "inProgress"
+
+        let curLevel = data.curLevel;
+
+        this.levelData = levelConfig[`level${curLevel}`]
 
         this.boxDestroyed = 0;
 
         let bg = this.add.image(960, 382, "background");
         this.ground = this.matter.add.image(960, 1000, "ground", null, { isStatic: true }).setTint(0x694461)
 
-        this.player = this.matter.add.image(data.level1.player.positions.x, data.level1.player.positions.y, "player")
+        this.player = this.matter.add.image(this.levelData.player.positions.x, this.levelData.player.positions.y, "player")
         let backBtn = this.add.image(150, 100, "backBtn").setScale(0.6);
 
         this.add.text(1850, 100, `Level ${curLevel}`, { fontSize: "40px", fontStyle: "bold" }).setOrigin(1)
@@ -43,32 +49,37 @@ export default class Game extends Phaser.Scene {
 
 
     update(): void {
-        if (this.player.y > this.baseBox.y && !this.gameFlag) {
+        if (this.player.y > 850 && !this.gameFlag) {
             this.gameState = "fail"
             this.levelfinish(this.gameState);
             this.gameFlag = true;
             console.log(this.gameState)
-            console.log(this.player.y, this.baseBox.y)
         }
     }
 
     generateLevel() {
 
+        if (this.levelData.grassStone) {
 
-        let grassStone = this.matter.add.image(data.level1.grassStone.positions.x, data.level1.grassStone.positions.y, "grassStone")
+            let grassStone = this.matter.add.image(this.levelData.grassStone.positions.x, this.levelData.grassStone.positions.y, "grassStone")
+        }
 
+        if (this.levelData.baseStone) {
 
-        for (let i = 0; i < data.level1.gateStoneCount; ++i) {
+            this.baseBox = this.matter.add.image(this.levelData.baseStone.positions.x, this.levelData.baseStone.positions.y, "staticGround")
+        }
 
-            this.stones.push(this.matter.add.image(data.level1.gateStone.positions[i].x, data.level1.gateStone.positions[i].y, "gateStone"));
+        for (let i = 0; i < this.levelData.gateStoneCount; ++i) {
+
+            this.stones.push(this.matter.add.image(this.levelData.gateStone.positions[i].x, this.levelData.gateStone.positions[i].y, "gateStone"));
         }
 
 
-        for(let i=0; i<data.level1.concreteCount; ++i) {
-            this.stones.push(this.matter.add.image(data.level1.concrete.positions[i].x, data.level1.concrete.positions[i].y, "concrete"))
+        for (let i = 0; i < this.levelData.concreteCount; ++i) {
+            this.stones.push(this.matter.add.image(this.levelData.concrete.positions[i].x, this.levelData.concrete.positions[i].y, "concrete"))
         }
 
-        this.baseBox = this.matter.add.image(data.level1.baseStone.positions.x, data.level1.baseStone.positions.y, "staticGround")
+
 
 
         this.input.on("pointerup", (mouse: any) => {
@@ -80,17 +91,13 @@ export default class Game extends Phaser.Scene {
                         this.stones[i].destroy()
                         ++this.boxDestroyed;
 
-                        if (this.boxDestroyed === 4) {
-                            this.time.addEvent({
-                                delay: 3000, callback: () => {
-                                    if (this.gameState === "inProgress") {
-                                        this.gameState = "complete"
-                                        console.log(this.gameState)
-                                        this.gameFlag = true;
-                                        this.levelfinish(this.gameState)
-                                    }
-                                }
-                            })
+                        if (this.boxDestroyed === this.levelData.totalStoneCount) {
+                            if (this.gameState === "inProgress") {
+                                this.gameState = "complete"
+                                console.log(this.gameState)
+                                this.gameFlag = true;
+                                this.levelfinish(this.gameState)
+                            }
                         }
                     }
                 }
@@ -120,3 +127,5 @@ export default class Game extends Phaser.Scene {
     }
 
 }
+
+console.log(Game.prototype)
