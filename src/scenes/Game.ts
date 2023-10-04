@@ -59,9 +59,9 @@ export default class Game extends Phaser.Scene {
 
     generateLevel() {
 
-        if (this.levelData.grassStone) {
+        for (let i = 0; i < this.levelData.grassBoxCount; ++i) {
 
-            let grassStone = this.matter.add.image(this.levelData.grassStone.positions.x, this.levelData.grassStone.positions.y, "grassStone")
+               this.matter.add.image(this.levelData.grassBox.positions[i].x, this.levelData.grassBox.positions[i].y, "grassStone");
         }
 
         if (this.levelData.baseStone) {
