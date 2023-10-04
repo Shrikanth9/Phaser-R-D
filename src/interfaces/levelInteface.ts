@@ -8,8 +8,7 @@ export interface IlevelData  {
     "gateStone": { "positions": { x: number, y: number }[] }
     "concrete": { "positions": { x: number, y: number }[] }
 
-    "gateStoneCount": number,
-    "concreteCount": number,
-    "totalStoneCount": number
-    "grassBoxCount" : number
+    "tyres"? : { "positions" : {x : number, y : number}[]}
+
+    "totalStoneCount" : number
 }

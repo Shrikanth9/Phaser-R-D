@@ -9,10 +9,7 @@ const level1: IlevelData = {
 
     "gateStone": { "positions": [{ x: 1370, y: 768 }, { x: 1370, y: 666 }] },
     "concrete": { "positions": [{ x: 242, y: 768 }, { x: 190, y: 870 }, { x: 292, y: 870 }, { x: 1375, y: 564 }, { x: 1375, y: 462 }] },
-
-    "gateStoneCount": 2,
-    "concreteCount": 5,
-    "grassBoxCount" : 1,
+    
     "totalStoneCount": 7,
 }
 
@@ -26,11 +23,9 @@ const level2: IlevelData = {
     "gateStone": { "positions": [{ x: 552, y: 870 }, { x: 450, y: 768 }, { x: 1500, y: 870 }] },
     "concrete": { "positions": [{ x: 400, y: 666 }, { x: 502, y: 666 }] },
 
-    "gateStoneCount": 3,
-    "concreteCount": 2,
+
     "totalStoneCount": 5,
-    
-    "grassBoxCount" : 1,
+
 }
 
 const level3: IlevelData = {
@@ -42,11 +37,8 @@ const level3: IlevelData = {
     "gateStone": { "positions": [{ x: 580, y: 666 }, { x: 782, y: 666 }, { x: 681, y: 564 }] },
     "concrete": { "positions": [{ x: 696, y: 360 }, { x: 635, y: 462 }, { x: 737, y: 462 }, { x: 532, y: 768 }, { x: 712, y: 768 }, {x : 850, y : 768}, {x : 850, y : 870}, {x : 1724, y : 870}] },
 
-    "gateStoneCount": 3,
-    "concreteCount": 8,
     "totalStoneCount": 11,
 
-    "grassBoxCount" : 1,
 }
 
 const level4: IlevelData = {
@@ -58,11 +50,8 @@ const level4: IlevelData = {
     "concrete": { "positions": [{ x: 696, y: 258 }, { x: 635, y: 462 }, { x: 737, y: 462 }, { x: 530, y: 768 }, { x: 680, y: 768 }, 
                                 { x: 830, y: 768 }, { x: 1080, y: 768 }, { x: 110, y: 870 }, { x: 830, y: 870 }, { x: 1724, y: 870 }] },
 
-    "gateStoneCount": 4,
-    "concreteCount": 10,
     "totalStoneCount": 14,
 
-    "grassBoxCount" : 3,
 }
 
 const level5: IlevelData = {
@@ -78,11 +67,7 @@ const level5: IlevelData = {
                                 { x: 532, y: 666 }, { x: 634, y: 666 }, { x: 736, y: 666 }, { x: 731, y: 768 }, { x: 1023, y: 768 }, 
                                 { x: 1125, y: 768 }] },
 
-    "gateStoneCount": 4,
-    "concreteCount": 11,
-    "totalStoneCount": 15,
-
-    "grassBoxCount" : 1,
+    "totalStoneCount" : 15
 }
 
 const level6: IlevelData = {
@@ -95,11 +80,7 @@ const level6: IlevelData = {
                                 { x: 530, y: 666 }, { x: 730, y: 666 }, {x : 1184, y : 664}, { x: 530, y: 768 }, { x: 730, y: 768 }, 
                                 { x: 530, y: 870 }, {x : 730, y : 870}, {x : 1182, y : 870}]},
 
-    "gateStoneCount": 2,
-    "concreteCount": 13,
     "totalStoneCount": 15,
-
-    "grassBoxCount" : 1,
 }
 
 
@@ -113,11 +94,7 @@ const level7: IlevelData = {
                                 { x: 1060, y: 666 }, { x: 1162, y: 666 }, { x: 730, y: 768 }, { x: 865, y: 768 }, { x: 1274, y: 768},
                                 {x : 730, y : 870}, {x : 1162, y : 870}] },
 
-    "gateStoneCount": 2,
-    "concreteCount": 12,
     "totalStoneCount": 14,
-
-    "grassBoxCount" : 2,
 }
 
 
@@ -129,12 +106,7 @@ const level8: IlevelData = {
     "gateStone": { "positions": [{ x: 580, y: 666 }, { x: 782, y: 666 }, { x: 680, y: 564 }, {x : 680, y : 360}] },
     "concrete": { "positions": [{ x: 696, y: 258 }, { x: 635, y: 462 }, { x: 737, y: 462 }, { x: 530, y: 768 }, { x: 680, y: 768 }, 
                                 { x: 830, y: 768 }, { x: 1080, y: 768 }, { x: 110, y: 870 }, { x: 830, y: 870 }, { x: 1724, y: 870 }] },
-
-    "gateStoneCount": 4,
-    "concreteCount": 10,
     "totalStoneCount": 14,
-
-    "grassBoxCount" : 3,
 }
 
 const level9: IlevelData = {
@@ -146,11 +118,7 @@ const level9: IlevelData = {
     "concrete": { "positions": [{ x: 696, y: 258 }, { x: 635, y: 462 }, { x: 737, y: 462 }, { x: 530, y: 768 }, { x: 680, y: 768 }, 
                                 { x: 830, y: 768 }, { x: 1080, y: 768 }, { x: 110, y: 870 }, { x: 830, y: 870 }, { x: 1724, y: 870 }] },
 
-    "gateStoneCount": 4,
-    "concreteCount": 10,
     "totalStoneCount": 14,
-
-    "grassBoxCount" : 3,
 }
 
 const level10: IlevelData = {
@@ -162,11 +130,7 @@ const level10: IlevelData = {
     "concrete": { "positions": [{ x: 696, y: 258 }, { x: 635, y: 462 }, { x: 737, y: 462 }, { x: 530, y: 768 }, { x: 680, y: 768 }, 
                                 { x: 830, y: 768 }, { x: 1080, y: 768 }, { x: 110, y: 870 }, { x: 830, y: 870 }, { x: 1724, y: 870 }] },
 
-    "gateStoneCount": 4,
-    "concreteCount": 10,
     "totalStoneCount": 14,
-
-    "grassBoxCount" : 3,
 }
 
 const level11: IlevelData = {
@@ -178,11 +142,7 @@ const level11: IlevelData = {
     "concrete": { "positions": [{ x: 696, y: 258 }, { x: 635, y: 462 }, { x: 737, y: 462 }, { x: 530, y: 768 }, { x: 680, y: 768 }, 
                                 { x: 830, y: 768 }, { x: 1080, y: 768 }, { x: 110, y: 870 }, { x: 830, y: 870 }, { x: 1724, y: 870 }] },
 
-    "gateStoneCount": 4,
-    "concreteCount": 10,
     "totalStoneCount": 14,
-
-    "grassBoxCount" : 3,
 }
 
 const level12: IlevelData = {
@@ -194,11 +154,7 @@ const level12: IlevelData = {
     "concrete": { "positions": [{ x: 696, y: 258 }, { x: 635, y: 462 }, { x: 737, y: 462 }, { x: 530, y: 768 }, { x: 680, y: 768 }, 
                                 { x: 830, y: 768 }, { x: 1080, y: 768 }, { x: 110, y: 870 }, { x: 830, y: 870 }, { x: 1724, y: 870 }] },
 
-    "gateStoneCount": 4,
-    "concreteCount": 10,
     "totalStoneCount": 14,
-
-    "grassBoxCount" : 3,
 }
 
 

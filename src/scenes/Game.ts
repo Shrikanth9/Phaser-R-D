@@ -18,6 +18,8 @@ export default class Game extends Phaser.Scene {
 
     private levelData: IlevelData;
 
+    private restartBtn : Phaser.GameObjects.Image
+
 
     constructor() {
         super('game');
@@ -39,11 +41,15 @@ export default class Game extends Phaser.Scene {
         this.ground = this.matter.add.image(960, 1000, "ground", null, { isStatic: true }).setTint(0x694461)
 
         this.player = this.matter.add.image(this.levelData.player.positions.x, this.levelData.player.positions.y, "player")
-        let backBtn = this.add.image(150, 100, "backBtn").setScale(0.6);
-
+        
         this.add.text(1850, 100, `Level ${curLevel}`, { fontSize: "40px", fontStyle: "bold" }).setOrigin(1)
-
+        
+        let backBtn = this.add.image(150, 100, "backBtn").setScale(0.6);
         setBtnEvents(this, backBtn, 0.5, "levelscreen", "");
+
+
+        this.restartBtn = this.add.image(945, 77, "restartBtn").setScale(0.3);
+        this.setRestartEvents()
 
         this.generateLevel();
     }
@@ -58,9 +64,27 @@ export default class Game extends Phaser.Scene {
         }
     }
 
+    setRestartEvents() {
+
+        this.restartBtn.setInteractive();
+        
+        this.restartBtn.on("pointerup", () => {
+            this.restartBtn.setScale(0.3);
+            this.scene.restart();
+        })
+
+        this.restartBtn.on("pointerdown", () => {
+            this.restartBtn.setScale(0.25);
+        })
+
+        this.restartBtn.on("pointerout", () => {
+            this.restartBtn.setScale(0.3);
+        })
+    }
+
     generateLevel() {
 
-        for (let i = 0; i < this.levelData.grassBoxCount; ++i) {
+        for (let i = 0; i < this.levelData.grassBox.positions.length; ++i) {
 
                this.matter.add.image(this.levelData.grassBox.positions[i].x, this.levelData.grassBox.positions[i].y, "grassStone");
         }
@@ -70,13 +94,13 @@ export default class Game extends Phaser.Scene {
             this.baseBox = this.matter.add.image(this.levelData.baseStone.positions.x, this.levelData.baseStone.positions.y, "staticGround")
         }
 
-        for (let i = 0; i < this.levelData.gateStoneCount; ++i) {
+        for (let i = 0; i < this.levelData.gateStone.positions.length; ++i) {
 
             this.stones.push(this.matter.add.image(this.levelData.gateStone.positions[i].x, this.levelData.gateStone.positions[i].y, "gateStone"));
         }
 
 
-        for (let i = 0; i < this.levelData.concreteCount; ++i) {
+        for (let i = 0; i < this.levelData.concrete.positions.length; ++i) {
             this.stones.push(this.matter.add.image(this.levelData.concrete.positions[i].x, this.levelData.concrete.positions[i].y, "concrete"))
         }
 

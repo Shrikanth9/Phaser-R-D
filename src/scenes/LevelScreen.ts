@@ -26,6 +26,8 @@ export default class LevelScreen extends Phaser.Scene {
             this.unlockedLevels = localStorage.curLevel;
         }
 
+        let backBtn = this.add.image(900, 100, "backBtn").setScale(0.6);
+        setBtnEvents(this, backBtn, 0.5, "home", "");
 
         let levelBtnname: string;
         let isCompleted: string

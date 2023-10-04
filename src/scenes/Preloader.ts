@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import Game from "./Game"
 import LevelScreen from './LevelScreen';
+import Home from './Home';
 
 export default class Preloader extends Phaser.Scene
 {
@@ -13,6 +14,9 @@ export default class Preloader extends Phaser.Scene
     preload() {
         this.load.image("player", "assets/character.png");
         this.load.image("background", "assets/background.png");
+        this.load.image("playBtn", "assets/playBtn.png");
+        this.load.image("helpBtn", "assets/helpBtn.png");
+        this.load.image("restartBtn", "assets/restartBtn.png");
         this.load.image("backBtn", "assets/backArrow.png");
         this.load.image("completeText", "assets/completeText.png");
         this.load.image("failText", "assets/failText.png");
@@ -27,6 +31,7 @@ export default class Preloader extends Phaser.Scene
         this.load.image("gateStone", "assets/stone1.png")
         this.load.image("grassStone", "assets/grassStone.png");
         this.load.image("concrete", "assets/concreteStone.png")
+        this.load.image("tyre", "assets/tyre.png")
         this.load.image("wrong", "assets/wrong.png")
         this.load.image("right", "assets/right.png")
         this.load.image("ground", "assets/ground.png")
@@ -34,7 +39,7 @@ export default class Preloader extends Phaser.Scene
     }
 
     create() {
-        this.scene.start("levelscreen");
+        this.scene.start("home");
     }
 
 }
@@ -54,7 +59,7 @@ const config = {
             debug : false
         }
     },
-    scene: [Preloader, LevelScreen, Game]
+    scene: [Preloader, Home, LevelScreen, Game]
 };
 
 export const phaserGame = new Phaser.Game(config);
