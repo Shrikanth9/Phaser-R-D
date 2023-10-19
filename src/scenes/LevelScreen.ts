@@ -3,7 +3,7 @@ import { setBtnEvents } from "../utils/EventUtils";
 
 export default class LevelScreen extends Phaser.Scene {
 
-    private levelCount = 12;
+    private levelCount = 8;
     private unlockedLevels = 1;
     private levelBtns: Phaser.GameObjects.Image[] = [];
 
